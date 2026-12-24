@@ -1,6 +1,6 @@
 # Bird on the Bike
 
-A pelican riding a bicycle along an endless coast road, in 3D, in one HTML file. Sprint until the wings open and it flies.
+A pelican riding a bicycle along an endless coast road, in 3D, in one HTML file. Sprint until the wings open and it flies, or play five levels with a finish line.
 
 ## Run it
 
@@ -23,6 +23,20 @@ Then go to http://localhost:8765.
 - **Music:** six original tunes, synthesised in the browser
 - **World:** time of day, weather, season, detail
 
+## Levels
+
+Press **Levels** (or N). You pedal and steer yourself, against a clock that gains time at each checkpoint. Each finish earns one to three stars and opens the next level. "Open every level" skips the order.
+
+| Level | Length | What it asks for |
+|---|---|---|
+| 1. Harbour road | 520 m | Steering, hopping, a first ramp |
+| 2. Rust wood | 780 m | Logs, mud, plank bridges, rolling boulders |
+| 3. Broken canyon | 1,060 m | Gaps to jump, crosswind, tumbleweed |
+| 4. Frozen pass | 1,360 m | Ice, snowballs, penguins, thin bridges, at night |
+| 5. Fire mountain | 1,780 m | Falling rock, fire vents, sinking and drifting slabs, a 22 m last leap |
+
+Pedalling uses energy, and letting go wins it back. Fish and tricks add some. Hold Pedal in the air to glide. A fall costs 3 seconds. Best times are kept in the browser.
+
 ## Controls
 
 | Key | Action |
@@ -33,7 +47,8 @@ Then go to http://localhost:8765.
 | E | Hop. Hold it and let go to jump higher. In the air: a spin after a jump, a barrel roll in flight, a backflip with brake held |
 | Q | Wheelie, while held |
 | S and A / D at speed | Slide |
-| T / R | Slow motion / back to the road |
+| N | Levels |
+| T / R | Slow motion / back to the road (in a level: back before the last obstacle) |
 | F / B | Fish / bell |
 | V | Change view |
 | C / G / L / M | Next bird / bike / picture style / tune |
@@ -48,6 +63,6 @@ Drag to look around and scroll to zoom. Phones get a touch stick as well as the 
 ## Files
 
 - `index.html`: the current version, with all the code in it
-- `versions/`: the five earlier versions, `v1` to `v5`
+- `versions/`: the six earlier versions, `v1` to `v6`
 - `HISTORY.md`: the record of the Claude Code session that built it
 - `.claude/launch.json`: local preview server settings
