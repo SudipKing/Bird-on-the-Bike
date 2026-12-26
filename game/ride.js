@@ -6,12 +6,13 @@ const step=dt=>{
  let X=S.x,Z=zc(X)+S.lat,Y=hy(X)+S.alt;gather(X,Z);
  const grass=!S.air&&!S.wet&&abs(S.lat)>(LV?wide(X)+.1:2.75),slick=1-.35*U.uWet.value-.45*U.uSnow.value,road=!S.air&&!S.wet&&!grass;
  /* steering turns the bike at once; hands off, it only straightens up where there is a road to follow */
- const av=abs(S.v),turn=(S.air?1.55:S.wet?1.35:1.75*(.75+.25*slick))/(1+av*.055)*mix(.45,1,min(1,av/2))*(S.air?mix(1,bk.turn,.4):bk.turn)*sens*(1+abs(S.sl)*1.15);let om=key*turn;
- if(!key){const base=Math.round(S.psi/PI)*PI,e=S.psi-base;if(S.sideT>0&&!S.air)om=S.side*1.5;else if(LV||!assist)om=0;else if(road&&abs(e)<.6&&S.idle>.12)om=-e*2.2-clamp(S.lat*(cos(base)>0?1:-1)-clamp(S.lat*(cos(base)>0?1:-1),-1.5,1.5),-1,1)*.5;else if(S.idle>4){let h=e;if(grass)h=S.psi-base+clamp(S.lat*.04,-.7,.7)*(cos(base)>0?1:-1);om=clamp(-h,-.5,.5)}}
+ const av=abs(S.v),turn=(S.air?1.55:S.wet?1.35:1.75*(.75+.25*slick))/(1+av*.055)*mix(.45,1,min(1,av/2))*(S.air?mix(1,bk.turn,.4):bk.turn)*sens*(1+abs(S.sl)*.55);let om=(S.dr?S.dr*.32+key*.8:key)*turn;
+ if(!key&&!S.dr){const base=Math.round(S.psi/PI)*PI,e=S.psi-base;if(S.sideT>0&&!S.air)om=S.side*1.5;else if(LV||!assist)om=0;else if(road&&abs(e)<.6&&S.idle>.12)om=-e*2.2-clamp(S.lat*(cos(base)>0?1:-1)-clamp(S.lat*(cos(base)>0?1:-1),-1.5,1.5),-1,1)*.5;else if(S.idle>4){let h=e;if(grass)h=S.psi-base+clamp(S.lat*.04,-.7,.7)*(cos(base)>0?1:-1);om=clamp(-h,-.5,.5)}}
  if(!LV&&(S.lat>112||S.lat<-920)){const h=S.lat>0?-1:1;om=Math.sign(h*cos(S.psi)||1)*1.4*(sin(S.psi)*h>.3?0:1)}
  S.om=damp(S.om,om,key?14:9,dt);S.psi+=S.om*dt;
  /* brake and steer together at speed and the back wheel steps out */
- {const sd=brake&&!S.air&&!S.wet&&abs(key)>.25&&S.v>4;S.sl=damp(S.sl,sd?key*.85*ss(3,6.5,S.v):0,sd?5.5:4.5,dt);if(abs(S.sl)>.18&&!S.air){S.slT+=dt;S.sk=(S.sk||0)-dt;if(S.sk<0){S.sk=.07;puff(grass?900:2300,.13,.16);if(!still)for(let i=0;i<3;i++)emit(X+AX[0]*cos(S.psi)+R1(.15),Y+.05,Z+AX[0]*sin(S.psi)+R1(.15),R1(1.4),.5+Math.random()*1.2,R1(1.4),.5,.016+Math.random()*.016,U.uSnow.value>.4?'#f3f6fa':grass?'#8c7a4c':'#8f8a84',3)}}else{if(S.slT>.7&&!S.air)score('Slide',S.slT*110);S.slT=0}
+ {const ok=!S.air&&!S.wet&&S.sideT<=0,d=S.dr||0;if(!d&&ok&&brake&&abs(key)>.25&&S.v>4)S.dr=Math.sign(key);else if(d&&!(ok&&S.v>2.8&&(brake||key*d>.2)))S.dr=0;
+  S.sl=damp(S.sl,S.dr?S.dr*(.74+.32*key*S.dr)*ss(2.5,6,S.v):0,S.dr?5.5:4.5,dt);if(abs(S.sl)>.18&&!S.air){S.slT+=dt;fumeTyre(dt,X,Y,Z,grass);S.sk=(S.sk||0)-dt;if(S.sk<0){S.sk=.07;puff(grass?900:2300,.13,.16);if(!still)for(let i=0;i<(grass||U.uSnow.value>.4?3:1);i++)emit(X+AX[0]*cos(S.psi)+R1(.15),Y+.05,Z+AX[0]*sin(S.psi)+R1(.15),R1(1.4),.5+Math.random()*1.2,R1(1.4),.5,.016+Math.random()*.016,U.uSnow.value>.4?'#f3f6fa':grass?'#8c7a4c':'#8f8a84',3)}}else{if(S.slT>.7&&!S.air){score('Drift',S.slT*140);if(sprint&&!brake)S.v+=min(2.4,S.slT*.8)}S.slT=0}
   const wu=whl&&!S.air&&!S.wet&&S.v>.9&&S.sideT<=0;S.wl=damp(S.wl,wu?.66+.07*sin(S.t*2.6)+.03*sin(S.t*6.1):0,wu?4.6:S.air?3:7,dt);if(wu)S.wlT+=dt;else{if(S.wlT>1&&!S.air)score('Wheelie, '+S.wlT.toFixed(1)+' s',S.wlT*90);if(S.wlT>.3&&!S.air)S.bumpV-=.9;S.wlT=0}
   S.chg=S.chOn&&!S.air?min(1,S.chg+dt*1.7):damp(S.chg,0,12,dt)}
  const th=Math.atan(dz(X))+S.psi,fx=cos(th),fz=sin(th),g=S.wet?0:gsl(hold(X+fx*.5,Z+fz*.5,Y)-hold(X-fx*.5,Z-fz*.5,Y));
@@ -21,7 +22,7 @@ const step=dt=>{
  else S.v=damp(S.v,brake&&!S.air?0:sprint?17.5*bk.fast*(grass?min(1.1,bk.grass):1):S.wet?3.4:grass?4.4*bk.grass:5.2*bk.cruise,brake&&!S.air?(S.wet?.9:1.9*slick*(1-min(.86,abs(S.sl)*2.2))):S.v<0?3.2:sprint?(S.wet?.34:grass?.32*bk.grass:.42*bk.acc):S.air?.16:.55,dt)-(S.air||S.wet?0:clamp(g,-.9,.9)*(grass?5:4)*dt*(brake?.2:1));if(!LV&&S.v>=0&&S.v<1.3&&!brake&&!S.air)S.v=min(1.3,S.v+3*dt);if(!LV&&brake&&abs(S.v)<.05)S.v=0;
  if(S.air&&!S.hop&&brake&&!sprint)S.v=min(27,S.v+5*dt);if(S.air&&!S.hop&&S.py){S.vy-=S.py*13*dt;S.v=clamp(S.v+S.py*4*dt,7,27)}
  const lift=S.v-11.7*min(1,bk.fast);
- if(!LV&&!S.air&&sprint&&!brake&&lift>0){call();S.air=1;S.hop=0;S.from=S.odo;S.skips=0;S.vy=max(.5,S.v*g+.5);burst(14,S.wet?'#f4fbff':'#fffaf3',2,.03,2);S.wet=0;puff(420,.5,.5);lay2(1);if(S.t-S.cam>8&&view=='side'){S.autoCam=1;goView('chase',1.3)}}
+ if(!LV&&!S.air&&sprint&&!brake&&!S.dr&&lift>0){call();S.air=1;S.hop=0;S.from=S.odo;S.skips=0;S.vy=max(.5,S.v*g+.5);burst(14,S.wet?'#f4fbff':'#fffaf3',2,.03,2);S.wet=0;puff(420,.5,.5);lay2(1);if(S.t-S.cam>8&&view=='side'){S.autoCam=1;goView('chase',1.3)}}
  /* ground too steep to ride stops the bike like a wall */
  const go1=Math.sign(S.v)||1;if(!S.air){const a=hold(X+fx*go1*.95,Z+fz*go1*.95,Y),h=S.wet?max(a-seaH(X,Z),0):a-hold(X,Z,Y);if(h>(S.wet?.55:1.15)&&(!S.wet||a>.5)){const c=S.lat<-5?'cliff':'hill';if(S.v>2.2)crash(c,S.v);else S.v=min(S.v,.0);if(S.sideT<=0){S.side=hold(X-fz*1.5+fx,Z+fx*1.5+fz,Y)<hold(X+fz*1.5+fx,Z-fx*1.5+fz,Y)?1:-1}S.sideT=1.2}}
  {const mx=LV?cos(th+S.slip):fx,mz=LV?sin(th+S.slip):fz;X+=S.v*mx*dt;Z+=S.v*mz*dt;if(lg&&lg.wind)Z+=lg.wind*dt;

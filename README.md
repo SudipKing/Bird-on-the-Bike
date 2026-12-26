@@ -12,6 +12,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `sky-sea.js` | Sky, sun, sea and the shape of the road |
 | `water.js` | Ripple simulation, mirrors and reflections |
 | `weather.js` | Time of day, weather, seasons, rain and snow |
+| `clouds.js` | 3D noise and clouds with real depth |
 | `coast.js` | Ground, road, leaves, grass and trees |
 | `paint.js` | Glossy flake paint |
 | `sights.js` | Windmills, balloons, islands, boats and small life |
@@ -27,6 +28,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `picture.js` | Picture effects and styles |
 | `posing.js` | How the bird sits, pedals and flaps |
 | `particles.js` | Spray, splashes, dust, feathers and fish |
+| `smoke.js` | Smoke and dust in 3D that catches the light |
 | `solid.js` | What is solid, crashes, sheep, flock and tricks |
 | `levels.js` | The five courses and their obstacles |
 | `ride.js` | One step of the ride: steering, speed, flight, water |
@@ -121,6 +123,12 @@ Sunlight passes through leaves, fir boughs, grass, flowers and ferns. Each leaf 
 ## Splashes and ripples
 
 The water around the rider is a real simulation: a wave equation stepped on the graphics card 60 times a second, 512 by 512 cells of 5 cm. The rings, the wake and the hole left by a landing lift the surface itself, not only its shading. Hitting the water throws up a thin sheet that tears into fingers and drops, a jet rises as the hole closes, and every larger drop makes a ring of its own where it falls back. The puddles on a wet road are part of the same simulation, so wheels splash through them and leave rings.
+
+## Drift, smoke and clouds
+
+Brake and steer at speed and the back wheel steps out. Hold the turn to keep the drift, steer the other way to widen it, and sprint out of it for a push. Smoke, dust and powder snow are balls of real volume: the shader walks through each one, reads a block of 3D noise and works out how much sun reaches every step, so a cloud of tyre smoke has a bright side and a dark side and glows with the sun behind it. The volcano's plume is made the same way.
+
+The clouds are a layer of the same 3D noise, marched through with rays towards the sun. They move slowly, so the map of the sky is redrawn one strip a frame, which costs next to nothing, and the sea and the paint mirror the same clouds.
 
 ## Scans
 

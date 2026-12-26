@@ -6,5 +6,5 @@
  await nap(16);R.setRenderTarget(mir);R.compile(scene,cam);R.setRenderTarget(null);prep([pineM]);await post.warm();
  while(live){const a=done(),n=ps().length,b=landN?landD/landN:1;pct(min(.99,.7*a/n+.3*b),a>=n);if((a>=n&&(b>=1||el()>14000))||el()>45000)live=0;else await nap(60)}
  /* one frame behind the bar, so shadows and picture effects are ready too */
- for(let i=0;i<3;i++){frame(0,.016);await nap(20)}while(done()<ps().length&&el()<45000)await nap(30);frame(0,.016);await nap(30);
+ for(let i=0;i<14&&clFast;i++){clouds(0,1);await nap(16)}cuN=3;for(let i=0;i<3;i++){frame(0,.016);await nap(20)}while(done()<ps().length&&el()<45000)await nap(30);frame(0,.016);await nap(30);
  $('ld').hidden=true;$('say').textContent=msg;last=performance.now();requestAnimationFrame(loop)})();

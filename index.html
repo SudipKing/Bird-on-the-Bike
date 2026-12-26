@@ -37,7 +37,7 @@
 <label for="camS">Camera <select id="camS"><option>Lively</option><option>Steady</option></select></label>
 <button id="slo" aria-pressed="false" aria-keyshortcuts="T">Slow motion<kbd>T</kbd></button>
 <button id="home" aria-keyshortcuts="R">Back to road<kbd>R</kbd></button>
-<p class="keys"><b>Hop</b> hold it, then let go, to jump higher. <b>Slide</b> brake and steer at speed. <b>Trick</b> press Hop in the air: it spins after a jump and rolls in flight. Hold Brake too for a backflip. <b>Levels</b> hold Sprint to pedal and let go to get your energy back. Hold it in the air to glide. Back to road puts you behind the last obstacle for 3 seconds. <b>Gamepad</b> stick steers and pitches, triggers sprint and brake, A hops, B wheelies.</p>
+<p class="keys"><b>Hop</b> hold it, then let go, to jump higher. <b>Drift</b> brake and steer at speed, then hold the turn. Keep sprinting and it shoots you out faster. <b>Trick</b> press Hop in the air: it spins after a jump and rolls in flight. Hold Brake too for a backflip. <b>Levels</b> hold Sprint to pedal and let go to get your energy back. Hold it in the air to glide. Back to road puts you behind the last obstacle for 3 seconds. <b>Gamepad</b> stick steers and pitches, triggers sprint and brake, A hops, B wheelies.</p>
 </div>
 <div id="world" class="panel" hidden>
 <label for="hour"><span id="clock">4:30 pm</span><input id="hour" type="range" min="0" max="24" step="0.05" value="16.5" aria-label="Time of day"></label>
@@ -74,9 +74,9 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
 <script>
 /* The game lives in game/, one file per subject. They are plain scripts that share their names and run in this order. */
-const PARTS=['core','sky-sea','water','weather','coast','paint','sights',
+const PARTS=['core','sky-sea','water','weather','clouds','coast','paint','sights',
  'lands','scans','bicycle','bikes','pelican','birds','clothes',
- 'controls','music','picture','posing','particles','solid','levels',
+ 'controls','music','picture','posing','particles','smoke','solid','levels',
  'ride','frame','menu','detail','start'];
 const $=i=>document.getElementById(i), T=window.THREE;let saved={},noGL=0;
 const main=async data=>{saved=data||{};

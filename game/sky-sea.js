@@ -1,7 +1,7 @@
 /* sky-sea.js: sky, sun, sea and the shape of the road */
 /* ---------- sky, sun, sea ---------- */
 const U={uZen:{value:C('#fff')},uHor:{value:C('#fff')},uSun:{value:C('#fff')},uDir:{value:V(0,1,0)},uNight:{value:0},uT:{value:0},uDisc:{value:1},uI:{value:[...Array(6)].map(()=>new T.Vector4(0,0,1,1))},uCam:{value:V()},uAmp:{value:.6},uWind:{value:.25},uCloud:{value:0},uFog:{value:.0011},uMist:{value:0},uBow:{value:0},uFlash:{value:0},uBk:{value:V()},uRain:{value:0},uWet:{value:0},uSnow:{value:0},uBare:{value:0},uFl:{value:.7},uGA:{value:null},uGB:{value:null},uGC:{value:null},uGAn:{value:null},uGCn:{value:null},uRd:{value:null},uRdn:{value:null},uBa:{value:null},uGAm:{value:V(1,1,1)},uGBm:{value:V(1,1,1)},uGCm:{value:V(1,1,1)},uRdm:{value:V(1,1,1)},uBam:{value:V(1,1,1)},uGS:{value:0},uFk:{value:1},uGK:{value:0},uBS:{value:0},uGT:{value:V(1,1,1)},uLA:{value:C('#5f8a3a')},uLB:{value:C('#7b9a42')},
- uZ1:{value:V(26,.006,0)},uZ2:{value:V(9,.017,1)},uSM:{value:0},uSA:{value:C('#fff').setRGB(.03,.33,.34)},uSB:{value:C('#fff').setRGB(.006,.07,.12)},uLava:{value:0},uAur:{value:0},uRip:{value:null},uO:{value:new T.Vector2()},uR:{value:null},uRM:{value:new T.Matrix4()},uRY:{value:0},uRO:{value:0},uSr:{value:null},uSrM:{value:new T.Matrix4()},uSrY:{value:0},uSrO:{value:0},uSrN:{value:0},uWr:{value:null},uWrM:{value:new T.Matrix4()},uWrY:{value:0},uWrO:{value:0},uRh:{value:null},uRdh:{value:.02},uPo:{value:1},uGl:{value:1},uPa:{value:0}};
+ uZ1:{value:V(26,.006,0)},uZ2:{value:V(9,.017,1)},uSM:{value:0},uSA:{value:C('#fff').setRGB(.03,.33,.34)},uSB:{value:C('#fff').setRGB(.006,.07,.12)},uLava:{value:0},uAur:{value:0},uRip:{value:null},uO:{value:new T.Vector2()},uR:{value:null},uRM:{value:new T.Matrix4()},uRY:{value:0},uRO:{value:0},uSr:{value:null},uSrM:{value:new T.Matrix4()},uSrY:{value:0},uSrO:{value:0},uSrN:{value:0},uWr:{value:null},uWrM:{value:new T.Matrix4()},uWrY:{value:0},uWrO:{value:0},uRh:{value:null},uRdh:{value:.02},uPo:{value:1},uGl:{value:1},uPa:{value:0},uClA:{value:null},uClB:{value:null},uClF:{value:0}};
 /* swell: the same five waves run here for the bike and in the shader for the sea */
 const RW=26,WV=[[.9,-.436,34,.3],[.35,.937,21,.2],[-.6,.8,12.5,.115],[.98,.199,7.1,.06],[-.2,-.98,4.3,.03]];
 const seaH=(x,z)=>{let h=0;const t=U.uT.value;for(const[a,b,l,m]of WV){const k=PI*2/l;h+=m*(2*Math.pow(max(1e-4,.5+.5*sin((a*x+b*z)*k-t*Math.sqrt(9.8*k))),1.7)-1)}return h*U.uAmp.value*(.3+.7*ss(16,60,zc(x)-z))};
@@ -11,15 +11,17 @@ const NZ=`uniform sampler2D uN;float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=
 float vn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture2D(uN,(mod(i,256.)+f+.5)/256.).r;}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
 float fb3(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
-uniform vec3 uZen,uHor,uSun,uDir,uCam;uniform float uNight,uT,uDisc,uAur,uCloud,uMist,uBow,uFlash,uFog,uWind,uRain;`;
+uniform vec3 uZen,uHor,uSun,uDir,uCam;uniform float uNight,uT,uDisc,uAur,uCloud,uMist,uBow,uFlash,uFog,uWind,uRain;
+uniform sampler2D uClA,uClB;uniform float uClF;vec4 cld(vec3 r){vec2 q=vec2(atan(r.z,r.x)/6.2831853+.5,sqrt(clamp(r.y,0.,1.)));vec4 a=mix(texture2D(uClA,q),texture2D(uClB,q),uClF);a.xy*=a.xy;return a;}
+ vec3 cloudy(vec3 c,vec3 r){vec4 k=cld(r);float s=max(dot(r,uDir),0.);vec3 am=mix(uHor,uZen,.3)*mix(.8,.62,uCloud);vec3 l=uSun*k.x*(1.9+1.1*pow(s,8.)+2.5*pow(s,60.))*mix(1.,.3,uNight)+am*k.y*mix(1.,.75,uNight);l=mix(uHor*k.a,l,smoothstep(.0,.22,r.y));return c*(1.-k.a)+l;}
+`;
 const skyMat=new T.ShaderMaterial({uniforms:U,side:T.BackSide,depthWrite:false,fog:false,
  vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
  fragmentShader:NZ+`varying vec3 d;void main(){vec3 r=normalize(d);float y=max(r.y,0.),s=max(dot(r,uDir),0.);
  vec3 c=mix(uHor,uZen,pow(y,.42));c+=uSun*(pow(s,6.)*.16+pow(s,60.)*.3+pow(s,700.)*.9*uDisc)*(1.-uNight*.8);
  if(uNight>.01&&r.y>0.){vec3 g=r*190.,k=floor(g);float st=h2(k.xy+k.z*vec2(17.3,41.7));vec3 f=fract(g)-.5;c+=uNight*step(.978,st)*smoothstep(.12+.3*fract(st*977.),.0,length(f))*(.35+.9*fract(st*531.))*(.5+.5*sin(uT*2.+st*900.))*1.3;}
  c+=uDisc*uSun*smoothstep(.99935,.9997,s)*mix(7.,2.2,uNight);
- if(r.y>.0){vec2 p=r.xz/(r.y+.16)*1.25+vec2(uT*.006,0.);p*=.82;p+=vec2(vn(p*2.3),vn(p*2.3+7.))*.16;float f=fbm(p),e=fbm(p+uDir.xz*.11);float a=smoothstep(.5-.41*uCloud,.64-.16*uCloud,f)*smoothstep(.0,.16-.1*uCloud,r.y);
-  vec3 lit=mix(uHor*.62+uZen*.3,uHor*.45+uSun*1.12,clamp(.6+(f-e)*5.,0.,1.))*mix(1.,.3,uNight);lit*=mix(1.08,.8,smoothstep(.56,.8,f)*(1.-uCloud));lit*=1.-.38*uCloud*(1.-f*.7);c=mix(c,lit,a*mix(.94,.6+.35*uCloud,uNight));}
+ if(r.y>.0)c=cloudy(c,r);
  if(uAur>.01&&r.y>.03){vec2 p=r.xz/(r.y+.22);float s1=0.;for(int i=0;i<3;i++){float k=float(i);float ph=p.x*(.9+.25*k)+vn(p*1.3+uT*.05+k*7.)*1.6+k*1.9;float cu=abs(p.y*.9+sin(ph)*.55-.4-k*.75);s1+=exp(-cu*cu*26.)*(.45+.55*vn(vec2(p.x*7.+k*3.,uT*.35)))*(1.-.2*k);}float hgt=smoothstep(.03,.2,r.y)*smoothstep(.95,.3,r.y);c+=uAur*s1*hgt*mix(vec3(.1,1.05,.5),vec3(.5,.2,1.),smoothstep(.2,.75,r.y))*.85;}
  if(uBow>.01){float an=degrees(acos(clamp(dot(r,-uDir),-1.,1.)));float t=(an-40.)/2.6;if(t>0.&&t<1.)c+=uBow*.3*sin(t*3.1416)*clamp(vec3(1.5-abs(t-.85)*4.,1.3-abs(t-.5)*4.,1.5-abs(t-.12)*4.),0.,1.)*smoothstep(-.02,.1,r.y);}
  c=mix(c,uHor,uMist*smoothstep(.75,.0,y));c+=uFlash*vec3(.5,.55,.75)*(.4+.6*y);
@@ -45,7 +47,7 @@ const WAVE='uniform float uAmp;\n'+PATH+'vec3 swell(vec2 p){vec3 o=vec3(0.);floa
 const seaV=near=>({uniforms:U,defines:near?{NEAR:1}:{},
  vertexShader:'uniform float uT;uniform vec3 uCam;varying vec3 w;varying float hh;\n'+WAVE+'uniform sampler2D uRip;uniform vec2 uO;void main(){vec4 p=modelMatrix*vec4(position,1.);float D=length(p.xz-uCam.xz);hh=swell(p.xz).x;p.y+=hh*exp(-D*.006);\n#ifdef NEAR\nvec2 ru=(p.xz-uO)/'+RW.toFixed(1)+'+.5;p.y+=clamp(texture2D(uRip,ru).r,-.35,.35)*.8;\n#endif\nw=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
  fragmentShader:NZ+WAVE+`varying vec3 w;varying float hh;uniform vec4 uI[6];uniform sampler2D uW,uRip,uSr,uR;uniform vec2 uO;uniform mat4 uSrM,uRM;uniform float uRY,uSrY,uSrO,uSrN,uSM,uPa;uniform vec3 uSA,uSB;
- vec3 sk(vec3 r){vec3 c=mix(uHor,uZen,pow(r.y,.42));vec2 p=r.xz/(r.y+.16)*1.25+vec2(uT*.006,0.);float a=smoothstep(.49-.4*uCloud,.72-.24*uCloud,fb3(p)*1.08)*smoothstep(.0,.2,r.y);return mix(c,(uHor*.65+uSun*.5)*(1.-.4*uCloud)*mix(1.,.3,uNight),a*.7);}
+ vec3 sk(vec3 r){vec3 c=mix(uHor,uZen,pow(r.y,.42));return cloudy(c,r);}
  void main(){
  #ifndef NEAR
  vec2 pc=abs(w.xz-uO);if(uPa>.5&&max(pc.x,pc.y)<11.7)discard;

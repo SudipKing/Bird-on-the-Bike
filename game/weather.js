@@ -22,7 +22,7 @@ let disc=1;const g0=C('#fff'),setSky=()=>{let i=0;while(i<DAY.length-2&&DAY[i+1]
  const w=ss(16.7,18.2,hour);U.uDir.value.set(day?mix(.5,-.1,w):.45,sin(an)*.95+.03,day?mix(max(.6,cos(an)*.9),-.85,w):-.75).normalize();
  const edge=day?ss(6,6.6,hour)*ss(19.3,18.7,hour):hour>12?ss(19.3,20.1,hour):ss(6,5.2,hour);disc=ss(0,.35,edge);sun.color.copy(U.uSun.value);sun.intensity=mix(a[4],b[4],t)*edge*(1-.86*cl)*(sk?sk.si:1);U.uSun.value.multiplyScalar(1-.86*cl);
  fill.color.copy(hz).lerp(C('#fff1dc'),.45*(1-U.uNight.value)*(1-cl));fill.intensity=.85*(1+U.uNight.value*.3)*(1+.55*cl)+U.uFlash.value*2;rim.color.copy(sun.color);rim.intensity=(1.1-.4*U.uNight.value)*(1-.7*cl);U.uDisc.value=disc*(1-cl)*(1-W[2]*.8);R.toneMappingExposure=(sk?sk.ex:mix(a[6],b[6],t))*(1+.18*cl);scene.fog.color.copy(hz);
- if(abs(hour-envHour)>(hour>9&&hour<16?.5:.2)||abs(cl-envC)>.12){envHour=hour;envC=cl;cuN=2}};
+ if(abs(hour-envHour)>(hour>9&&hour<16?.5:.2)||abs(cl-envC)>.12){envHour=hour;envC=cl;cuN=2;clFast=2}};
 /* rain is streaks, everything else that drifts is points; both live in a box that wraps round the eye */
 const BX=V(18,11,18),skyOff=V(),PU={uO:{value:V()},uV:{value:V()},uA:{value:0},uC:{value:C('#fff')},uC2:{value:C('#fff')},uK:{value:0},uH:{value:600},uT:U.uT},wrapV='uniform vec3 uO,uV;uniform float uT,uK,uH;const vec3 B=vec3(18.,11.,18.);';
 const rainO=(()=>{const n=5200,p=new Float32Array(n*6),e=new Float32Array(n*2);for(let i=0;i<n;i++){for(let k=0;k<3;k++)p[i*6+k]=p[i*6+3+k]=Math.random();e[i*2+1]=1}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('e',new T.BufferAttribute(e,1));
