@@ -64,7 +64,7 @@ Drag to look around and scroll to zoom. Phones get a touch stick as well as the 
 
 - `index.html`: the current version, with all the code in it
 - `scans/`: the photoscanned rocks, plants and ground, one file each, loaded when a land needs them
-- `versions/`: the eight earlier versions, `v1` to `v8`. `v8` needs the `scans/` folder beside it, so copy it to the top folder to see it in full
+- `versions/`: the nine earlier versions, `v1` to `v9`. `v8` and `v9` need the `scans/` folder beside them, so copy one to the top folder to see it in full
 - `HISTORY.md`: the record of the Claude Code session that built it
 - `.claude/launch.json`: local preview server settings
 
