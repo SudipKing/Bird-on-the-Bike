@@ -105,12 +105,12 @@ const Race=(()=>{
   for(const b of near){if(!b.s||!vis(b.X??b.x))continue;const a=-Math.atan(dz(b.X)),k=b.k,ny=Math.atan(dh(b.X));
    if(k=='log')for(let i=0;i<2;i++)pos('log',b.X,b.Y+.2,b.Z+(i-.5)*(rh()+.35),1,1,rh()+.4,0,a+.04*(b.ph-.5),b.ph*6);
    else if(k=='cone'){if(b.hit)pos('cone',b.p.x,b.p.y,b.p.z,1,1,1,b.r,b.ph*6,b.r*.7);else pos('cone',b.X,b.Y,b.Z,1.15,1.15,1.15,0,b.ph)}
-   else if(k=='sheep')pos('sheep',b.X,b.Y+abs(sin(b.b*9))*.05,b.Z,1.1,1.1,1.1,0,a-b.a*PI/2,0);
+   else if(k=='sheep'){mover(b,b.X,b.Y+.5,b.Z,.9);pos('sheep',b.X,b.Y+abs(sin(b.b*9))*.05,b.Z,1.1,1.1,1.1,0,a-b.a*PI/2,0)}
    else if(k=='peng')pos('peng',b.X,b.Y,b.Z,1.15,1.15,1.15,sin(b.b*11)*.16,a+PI/2*(b.a>0?1:-1),0);
-   else if(k=='weed'){if(!b.hit)pos('weed',b.X,b.Y+.48+b.h,b.Z,1.1,1.1,1.1,-b.b,b.ph)}
-   else if(k=='ball')pos(LV.key=='snow'?'snow':LV.key=='fire'?'hotball':'dirtball',b.X,b.Y+.9,b.Z,1.02,LV.key=='snow'?1.02:1.25,1.02,0,a,b.b);
+   else if(k=='weed'){mover(b,b.X,b.Y+.48+b.h,b.Z,.75);if(!b.hit)pos('weed',b.X,b.Y+.48+b.h,b.Z,1.1,1.1,1.1,-b.b,b.ph)}
+   else if(k=='ball'){mover(b,b.X,b.Y+.9,b.Z,1.25);pos(LV.key=='snow'?'snow':LV.key=='fire'?'hotball':'dirtball',b.X,b.Y+.9,b.Z,1.02,LV.key=='snow'?1.02:1.25,1.02,0,a,b.b)}
    else if(k=='jet'){pos('jet',b.X,b.Y+.02,b.Z,1,1,1,0,b.ph*6);if(b.f>.02)for(const n of[0,1])pos('flame',b.X,b.Y,b.Z,(n?.55:1)*(.9+.2*sin(t*31+n)),b.f*(n?2.3:3.1)*(1+.12*sin(t*43+n*2)),(n?.55:1)*(.9+.2*cos(t*27)),0,t*(n?9:-5));if(b.w>.02)pos('flame',b.X,b.Y,b.Z,.55,.5*b.w*(1+.3*sin(t*40)),.55,0,t*6);if(b.f>.5&&!still&&Math.random()<.25)emit(b.X+R1(.2),b.Y+1.5,b.Z+R1(.2),R1(1),3+Math.random()*2,R1(1),.7,.03,'#ffb04a',-1)}
-   else if(k=='met'){const u=b.u;if(u<.72){const w=ss(.12,.3,u);if(w>.01){const c=1.25-.35*ss(.3,.7,u);pos('ring',b.X,b.Y+.05,b.Z,c*w,1,c*w);pos('ring',b.X,b.Y+.05,b.Z,ss(.2,.7,u)*.7,1,ss(.2,.7,u)*.7)}}if(b.h<59){const s=1-ss(.93,1,u);pos('met',b.X,b.Y+b.h+.45*s,b.Z,.8*s,1*s,.8*s,t*(b.h>0?5:0),b.ph*6);if(b.h>.5&&!still)emit(b.X,b.Y+b.h+1,b.Z,R1(.5),4,R1(.5),.5,.09,'#ff8a2a',0)}}
+   else if(k=='met'){const u=b.u;if(u<.72){const w=ss(.12,.3,u);if(w>.01){const c=1.25-.35*ss(.3,.7,u);pos('ring',b.X,b.Y+.05,b.Z,c*w,1,c*w);pos('ring',b.X,b.Y+.05,b.Z,ss(.2,.7,u)*.7,1,ss(.2,.7,u)*.7)}}if(b.h<59){mover(b,b.X,b.Y+b.h+.4,b.Z,1.2);const s=1-ss(.93,1,u);pos('met',b.X,b.Y+b.h+.45*s,b.Z,.8*s,1*s,.8*s,t*(b.h>0?5:0),b.ph*6);if(b.h>.5&&!still)emit(b.X,b.Y+b.h+1,b.Z,R1(.5),4,R1(.5),.5,.09,'#ff8a2a',0)}}
    else pos(k,b.X,b.Y+(k=='boulder'||k=='crag'?.2:0),b.Z,...(k=='boulder'?[.95,1.25,.95]:k=='crag'?[.8,1.6,.8]:[1,1,1]),0,k=='snowman'?a:b.ph*6)}
   for(const f of nf){const w=f.w*2;if(f.k=='ramp')pos('ramp',f.x0,hy(f.x0)+.0,zc((f.x0+f.x1)/2)-dz(f.x0)*(f.x1-f.x0)/2,(f.x1-f.x0)*Math.sqrt(1+dz(f.x0)**2),f.h+hy(f.x1)-hy(f.x0),w,0,-Math.atan(dz((f.x0+f.x1)/2)));
    else if(f.k=='slab'){const x=(f.x0+f.x1)/2;pos('slab',x,py(f,x),zc(x)+pl(f),(f.x1-f.x0)*.94,1.1,w*1.0,0,-Math.atan(dz(x)))}

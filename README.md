@@ -32,6 +32,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `sunbeams.js` | Sunlight you can see in the air |
 | `solid.js` | What is solid, crashes, sheep, flock and tricks |
 | `levels.js` | The five courses and their obstacles |
+| `blur.js` | Motion blur for each thing by its own speed |
 | `ride.js` | One step of the ride: steering, speed, flight, water |
 | `frame.js` | Camera, drawing one picture and the main loop |
 | `menu.js` | Level menu, results and the window.ride handle |
@@ -134,6 +135,10 @@ The clouds are a layer of the same 3D noise, marched through with rays towards t
 ## Sunbeams
 
 For every point of a quarter-size picture the shader walks from the eye into the scene and asks at each step whether the sun reaches that bit of air. Tree crowns near the rider block it, except through gaps between the leaves, so beams slant down between the real trees. Broken cloud lets light down in shafts over the sea, anything in front of the sun throws a dark ray, and at night the headlamp lights a cone in the air. Mist makes all of it thicker.
+
+## Motion blur
+
+From the depth of each pixel the shader finds its place in the world, and from last frame's camera where that place was on screen. The road and the scenery smear by that much. The rider travels with the camera, so bird and bike stay sharp while the spokes smear round the hub, and dolphins, birds, sheep, snowballs and meteors smear by their own movement. It is off on Low detail and when the system asks for reduced motion.
 
 ## Scans
 
