@@ -84,7 +84,7 @@ Pedalling uses energy, and letting go wins it back. Fish and tricks add some. Ho
 | S or ↓ | Brake, or dive when flying |
 | E | Hop. Hold it and let go to jump higher. In the air: a spin after a jump, a barrel roll in flight, a backflip with brake held |
 | Q | Wheelie, while held |
-| S and A / D at speed | Slide |
+| S and A / D at speed | Drift. Hold the turn to keep it going |
 | N | Levels |
 | T / R | Slow motion / back to the road (in a level: back before the last obstacle) |
 | F / B | Fish / bell |

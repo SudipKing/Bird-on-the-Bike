@@ -3,12 +3,12 @@
 const NMV=8,smearU={tA:{value:null},uP:{value:new T.Vector2()},tD:{value:null},uLC:{value:new T.Matrix4()},uWC:{value:new T.Matrix4()},uPV:{value:new T.Matrix4()},uPL:{value:new T.Matrix4()},uK:{value:0},uSpan:{value:0},uAF:{value:new T.Vector4()},uWh:{value:new T.Vector4()},uMv:{value:[...Array(NMV)].map(()=>new T.Vector4())},uMd:{value:[...Array(NMV)].map(()=>V())},uNM:{value:0}};
 const smearF=`uniform sampler2D tD;uniform mat4 uLC,uWC,uPV,uPL;uniform float uK,uSpan;uniform vec4 uAF,uWh,uMv[${NMV}];uniform vec3 uMd[${NMV}];uniform int uNM;
  /* the rider's own box, in the bike's own space, so the road under the wheels is not part of it */
- bool own(vec2 q,out vec3 l){float z=texture2D(tD,q).x;vec4 a=uLC*vec4(q*2.-1.,z*2.-1.,1.);l=a.xyz/a.w;float up=step(.55,l.y);return l.y>.035&&l.y<2.3&&l.x<1.35&&l.x>-1.15-1.3*up&&abs(l.z)<.5+up*uSpan;}
+ bool own(vec2 q,out vec3 l){float z=texture2D(tD,q).x;vec4 a=uLC*vec4(q*2.-1.,z*2.-1.,1.);l=a.xyz/a.w;float up=step(.55,l.y);return l.y>.035&&l.y<2.3&&l.x<uAF.z+uWh.y+.12+.4*up&&l.x>uAF.x-uWh.x-.14-1.3*up&&abs(l.z)<.27+up*(.25+uSpan);}
  void main(){vec3 l;bool me=own(u,l);float z=texture2D(tD,u).x;vec4 c0;
   if(me){vec2 r=l.xy-uAF.xy,f=l.xy-uAF.zw;float a=0.;vec2 h;if(abs(l.z)<.03){if(length(r)<uWh.x){a=uWh.z;h=r;}else if(length(f)<uWh.y){a=uWh.w;h=f;}}h=h*cos(a)+vec2(-h.y,h.x)*sin(a)-h;c0=uPL*vec4(l+vec3(h,0.),1.);if(a==0.){gl_FragColor=texture2D(tA,u);return;}}
   else{vec4 a=uWC*vec4(u*2.-1.,z*2.-1.,1.);vec3 p=a.xyz/a.w;for(int i=0;i<${NMV};i++){if(i>=uNM)break;vec3 q=p-uMv[i].xyz;if(dot(q,q)<uMv[i].w){p-=uMd[i];break;}}c0=uPV*vec4(p,1.);}
   vec2 v=(u-(c0.xy/c0.w*.5+.5))*uK;float m=length(v/uP);if(c0.w<=0.||m<.8){gl_FragColor=texture2D(tA,u);return;}
-  v*=min(1.,.075/length(v));float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;vec3 c=texture2D(tA,u).rgb;float w=1.;
+  v*=min(1.,.05/length(v));float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;vec3 c=texture2D(tA,u).rgb;float w=1.;
   for(int i=0;i<9;i++){vec2 q=u+v*((float(i)+j-4.)/9.);if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)continue;vec3 k;if(own(q,k)!=me)continue;c+=min(texture2D(tA,q).rgb,vec3(12.));w+=1.;}
   gl_FragColor=vec4(c/w,1.);}`;
 const mvL=[],mvO=V();let mvF=0;
