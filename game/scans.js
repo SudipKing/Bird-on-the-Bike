@@ -35,7 +35,7 @@ const sow=(c,x0,sol)=>{const key=LV?LV.key:'coast',set=SETS[key];let n=0;for(con
    else{put(o,i,X,y+(big=='stump'?s*.3:-.02),zc(x)+d,s,s*(.85+.3*h(8)),s,a);if(big)sol(big=='stump'?'stump':'tree',x,zc(x)+d,big=='stump'?s*.85:.16*s,y-1,y+s*(big=='stump'?.9:.95))}i++}
   o.sown=i;o.count=i;o.instanceMatrix.needsUpdate=true}};
 /* near stretches of road get the full scans, far ones a light copy */
-const lod=()=>{const key=LV?LV.key:'coast',set=SETS[key],a=got(set.rock),f=got(set.far)||a,w=got('rock_07');for(const c of chunks){if(c.id===null)continue;const D=abs(c.g.position.x+LEN/2-S.x),nr=D<LEN*.95+(c.nr?6:0),v=set.rock+nr+(D<LEN*.62)+!!a+!!f+!!w+c.id;if(v!==c.lv||set.pl.some((e,i)=>c['p'+'abc'[i]].want!==e[0]||!c['p'+'abc'[i]].has)){c.lv=v;c.nr=nr;const q=((c.id%7)+7)%7;
+const lod=()=>{const key=LV?LV.key:'coast',set=SETS[key],a=got(set.rock),f=got(set.far)||a,w=got('rock_07');for(const c of chunks){if(c.id===null)continue;const D=abs(c.g.position.x+LEN/2-S.x),nr=D<LEN*.95+(c.nr?6:0),v=set.rock+nr+(D<LEN*.62)+!!a+!!f+!!w+c.id;if(v!==c.lv||set.pl.some((e,i)=>c['p'+'abc'[i]].want!==e[0]||!c['p'+'abc'[i]].has)){c.lv=v;c.nr=nr;for(let k=0;k<5;k++)c['crag'+k].geometry=D<LEN*.95?crags[k].n:crags[k].f;const q=((c.id%7)+7)%7;
    if(a){const u=nr?a:f,l=u.g[q%u.g.length];c.rock.geometry=l[nr?0:l.length-1];c.rockL=l[l.length-1];c.rock.material=nr&&D<LEN*.62&&u.near||u.mat}
    if(w&&key=='coast'){c.wall.geometry=nr?w.g[0][1]:stoneG;c.wall.material=nr?(D<LEN*.62?w.near:w.mat):rockM}
    ['pa','pb','pc'].forEach((p,i)=>{const o=c[p],e=set.pl[i],m=e&&got(e[0]);o.want=e&&e[0];o.has=!!m;if(m){o.geometry=m.g[q%m.g.length][0];o.material=m.raw}o.visible=!!m&&(nr||!!e[6]);o.big=e&&!!e[6]})}}};
