@@ -76,6 +76,10 @@ Bikes, the helmet, the lighthouse, windmills, boats, road posts, signs, mileston
 
 The sea mirrors islands, boats, cliffs and the rider, and waves pull the picture into streaks. Wet road and ice mirror the roadside the same way. Chrome, paint and other glossy parts reflect small pictures of the surroundings taken at the bike, so they show the hill, road and sky you are passing. The rider's mirror is redrawn every frame, and the scenery's mirrors take turns, one a frame. The Low detail setting keeps only sky reflections.
 
+## Road relief
+
+The road surface has depth (parallax occlusion mapping). Each pixel follows the line of sight into a height map of the scanned asphalt, red dirt or snow, so stones hide what is behind them, slide past each other and throw small shadows. The height maps in `scans/` were worked out from the scans' own surface directions. The effect fades with distance and is off on Low.
+
 ## Scans
 
 The rocks, boulders, stumps, logs, ferns, flowers, shrubs, quiver trees, ground, cliffs, road, bark and saddle leather use photoscanned assets from [Poly Haven](https://polyhaven.com), which are public domain (CC0). They were cut down in detail and size for the browser. Tree leaves and fir branches are made from the scanned plants. The models are `rock_moss_set_01`, `rock_07`, `rock_09`, `moon_rock_04`, `namaqualand_boulder_04`, `tree_stump_01`, `dead_tree_trunk`, `quiver_tree_02`, `shrub_03`, `shrub_04`, `fern_02`, `weed_plant_02`, `flower_gazania`, and the surfaces listed in `scans/`.
