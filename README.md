@@ -55,7 +55,7 @@ Then go to http://localhost:8765.
 ## What you can change
 
 - **Bird:** white pelican, brown pelican, flamingo, puffin, mallard, toucan
-- **Bike:** town bike, road racer, fat tyre, penny-farthing, chopper. Each one rides differently.
+- **Bike:** town bike, road racer, fat tyre, penny-farthing, chopper. Each one rides differently and has its own top speed: 50, 75, 45, 38 and 65 mph.
 - **Clothes and paint:** hats, glasses, scarves, bike colours
 - **Picture:** natural, postcard, comic, painted, noir, neon, pixels
 - **Music:** six original tunes, synthesised in the browser
@@ -67,11 +67,11 @@ Press **Levels** (or N). You pedal and steer yourself, against a clock that gain
 
 | Level | Length | What it asks for |
 |---|---|---|
-| 1. Harbour road | 520 m | Steering, hopping, a first ramp |
-| 2. Rust wood | 780 m | Logs, mud, plank bridges, rolling boulders |
-| 3. Broken canyon | 1,060 m | Gaps to jump, crosswind, tumbleweed |
-| 4. Frozen pass | 1,360 m | Ice, snowballs, penguins, thin bridges, at night |
-| 5. Fire mountain | 1,780 m | Falling rock, fire vents, sinking and drifting slabs, a 22 m last leap |
+| 1. Harbour road | 570 yards | Steering, hopping, a first ramp |
+| 2. Rust wood | 850 yards | Logs, mud, plank bridges, rolling boulders |
+| 3. Broken canyon | 1,160 yards | Gaps to jump, crosswind, tumbleweed |
+| 4. Frozen pass | 1,490 yards | Ice, snowballs, penguins, thin bridges, at night |
+| 5. Fire mountain | 1,950 yards | Falling rock, fire vents, sinking and drifting slabs, a 24-yard last leap |
 
 Pedalling uses energy, and letting go wins it back. Fish and tricks add some. Hold Pedal in the air to glide. A fall costs 3 seconds. Best times are kept in the browser.
 

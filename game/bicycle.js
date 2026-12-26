@@ -3,7 +3,7 @@
 const world=new T.Group(), rig=new T.Group();world.rotation.order='YZX';world.add(rig);scene.add(world);
 const paint=new T.MeshPhysicalMaterial({color:'#c9230f',roughness:.32,clearcoat:1,clearcoatRoughness:.08}), chrome=M('#dfe3e6',.16,1), dark=M('#23252a',.6,.2), rubber=M('#26262a',.85), tyre=M('#26262a',.85), tan=M('#cfa36b',.8), leather=M('#7a4322',.5), cream=M('#f6ecd4',.55), brass=M('#e2b04a',.22,1);
 /* every bike shares these contact points; choosing another bike rewrites them, and the bird's legs and wings follow */
-const WR=.34, AX=[-.47,.34], FX=[.62,.34], BB=[0,.29], HB=V(.44,.69,0), axis=V(-.045,.14,0).normalize(), GRIP=[.215,.985,.3], SD=[-.19,.722];let CR=.15,bk={al:.235,leg:1,ae:0,fast:1,cruise:1,grass:1,acc:1,turn:1,hop:1,rr:.34,fr:.34,gr:2.75};
+const WR=.34, AX=[-.47,.34], FX=[.62,.34], BB=[0,.29], HB=V(.44,.69,0), axis=V(-.045,.14,0).normalize(), GRIP=[.215,.985,.3], SD=[-.19,.722];let CR=.15,bk={al:.235,leg:1,ae:0,mph:50,grass:1,acc:1,turn:1,hop:1,rr:.34,fr:.34,gr:2.75};
 const paint2=paint.clone();paint2.side=T.DoubleSide;const trim=M('#fff3d9',.4), steel=M('#8d8f94',.35,.9), bR=new T.Group(),bF=new T.Group();
 const BEADS=[[.42,.3,'#e2412c'],[.6,1.1,'#2b7fd0'],[.8,2.0,'#f3c02f']],reflect2=M('#ff9d1f',.25,0,{emissive:'#ff7a00',emissiveIntensity:.35});
 const smear=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.translate(128,128);for(let i=0;i<240;i++){const a=i/240*PI*2;g.strokeStyle='rgba(232,238,242,'+(.06+.2*rnd(i,3)*(.55+.45*cos(a-1)))+')';g.lineWidth=2.2;g.beginPath();g.moveTo(cos(a)*14,sin(a)*14);g.lineTo(cos(a)*126,sin(a)*126);g.stroke()}

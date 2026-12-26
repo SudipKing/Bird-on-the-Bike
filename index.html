@@ -11,8 +11,8 @@
 <body>
 <canvas id="c" role="img" aria-label="A great white pelican pedalling a red bicycle along a coast road"></canvas>
 <header><h1 id="h1">Pelican on a bicycle</h1><p id="say" aria-live="polite">Loading the coast road…</p><div id="ld" aria-hidden="true"><i id="ldb"></i></div></header>
-<div id="stone"><i></i><b id="km">0.00</b><span>km</span><p><span id="spd" style="padding:0">0 km/h</span><span id="rpm" style="padding:0">0 rpm</span><span id="cnt" style="padding:0">0 fish</span><span id="pts" style="padding:0"></span></p></div>
-<div id="race" hidden><div class="rw"><b id="rti">0.0</b><span id="rs">0 km/h</span></div><div class="bar en" role="img" aria-label="Energy"><i id="ren"></i></div><div class="bar pg" id="rp" role="img" aria-label="Progress"></div><div class="rw sm"><span id="rd"></span><span id="rf"></span></div></div>
+<div id="stone"><i></i><b id="km">0.00</b><span>miles</span><p><span id="spd" style="padding:0">0 mph</span><span id="rpm" style="padding:0">0 rpm</span><span id="cnt" style="padding:0">0 fish</span><span id="pts" style="padding:0"></span></p></div>
+<div id="race" hidden><div class="rw"><b id="rti">0.0</b><span id="rs">0 mph</span></div><div class="bar en" role="img" aria-label="Energy"><i id="ren"></i></div><div class="bar pg" id="rp" role="img" aria-label="Progress"></div><div class="rw sm"><span id="rd"></span><span id="rf"></span></div></div>
 <div id="big" aria-live="assertive"></div><div id="fade"></div>
 <div id="stick" aria-hidden="true"><i></i></div>
 <div id="dock">
@@ -64,11 +64,11 @@
 <button id="pause" aria-keyshortcuts="P">Pause</button>
 </div>
 <div id="lv" class="sheet" role="dialog" aria-modal="true" aria-labelledby="lvh" hidden><div class="in"><h2 id="lvh">Levels</h2><p id="lvn" aria-live="polite"></p><div id="cards">
-<button class="card"><canvas aria-hidden="true"></canvas><strong>1. Harbour road</strong><span class="ds">520 m. Steering, hopping and your first ramp</span><span class="bt"></span></button>
-<button class="card"><canvas aria-hidden="true"></canvas><strong>2. Rust wood</strong><span class="ds">780 m. Logs, mud and narrow bridges</span><span class="bt"></span></button>
-<button class="card"><canvas aria-hidden="true"></canvas><strong>3. Broken canyon</strong><span class="ds">1,060 m. Jumping gaps, crosswinds, tumbleweed</span><span class="bt"></span></button>
-<button class="card"><canvas aria-hidden="true"></canvas><strong>4. Frozen pass</strong><span class="ds">1,360 m. Ice, snowballs and thin bridges</span><span class="bt"></span></button>
-<button class="card"><canvas aria-hidden="true"></canvas><strong>5. Fire mountain</strong><span class="ds">1,780 m. Everything at once, over lava</span><span class="bt"></span></button>
+<button class="card"><canvas aria-hidden="true"></canvas><strong>1. Harbour road</strong><span class="ds">570 yards. Steering, hopping and your first ramp</span><span class="bt"></span></button>
+<button class="card"><canvas aria-hidden="true"></canvas><strong>2. Rust wood</strong><span class="ds">850 yards. Logs, mud and narrow bridges</span><span class="bt"></span></button>
+<button class="card"><canvas aria-hidden="true"></canvas><strong>3. Broken canyon</strong><span class="ds">1,160 yards. Jumping gaps, crosswinds, tumbleweed</span><span class="bt"></span></button>
+<button class="card"><canvas aria-hidden="true"></canvas><strong>4. Frozen pass</strong><span class="ds">1,490 yards. Ice, snowballs and thin bridges</span><span class="bt"></span></button>
+<button class="card"><canvas aria-hidden="true"></canvas><strong>5. Fire mountain</strong><span class="ds">1,950 yards. Everything at once, over lava</span><span class="bt"></span></button>
 </div><div class="rowb"><button id="lvx">Back</button><button id="lve">Endless ride</button><button id="allo">Open every level</button></div></div></div>
 <div id="res" class="sheet" role="dialog" aria-modal="true" aria-labelledby="rh" hidden><div class="in small"><h2 id="rh"></h2><div id="rstar"></div><div id="rbody"></div><div class="rowb"><button id="rnext"></button><button id="ragain">Ride it again</button><button id="rlev">All levels</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
