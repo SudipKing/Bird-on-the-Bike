@@ -64,9 +64,13 @@ Drag to look around and scroll to zoom. Phones get a touch stick as well as the 
 
 - `index.html`: the current version, with all the code in it
 - `scans/`: the photoscanned rocks, plants and ground, one file each, loaded when a land needs them
-- `versions/`: the seven earlier versions, `v1` to `v7`
+- `versions/`: the eight earlier versions, `v1` to `v8`. `v8` needs the `scans/` folder beside it, so copy it to the top folder to see it in full
 - `HISTORY.md`: the record of the Claude Code session that built it
 - `.claude/launch.json`: local preview server settings
+
+## Flake paint
+
+Bikes, the helmet, the lighthouse, windmills, boats, road posts, signs, milestones and the scanned rocks have a clear gloss over tiny metal flakes. Each flake has its own tilt and flashes when it catches the light, so the sparkle moves as you ride. The flakes grow with distance, so they still show on the lighthouse. The Low detail setting turns them off.
 
 ## Scans
 
