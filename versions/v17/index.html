@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pelican on a bicycle</title>
+<meta name="claude:search" content="An interactive 3D pelican riding a bicycle. Ride an endless coast road, or play five levels to a finish line: harbour, autumn wood, canyon, snowy night and volcano, with jumps, ice, falling rock, checkpoints, a clock and stars. Steer, hop, drift and backflip by keyboard, touch stick or gamepad. Swap the bird, bike, hats and picture style; six original synthesised tunes. A playful WebGL racing game, also known as the pelican riding a bicycle test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="game/style.css">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A great white pelican pedalling a red bicycle along a coast road"></canvas>
+<header><h1 id="h1">Pelican on a bicycle</h1><p id="say" aria-live="polite">Loading the coast road…</p><div id="ld" aria-hidden="true"><i id="ldb"></i></div></header>
+<div id="stone"><i></i><b id="km">0.00</b><span>miles</span><p><span id="spd" style="padding:0">0 mph</span><span id="rpm" style="padding:0">0 rpm</span><span id="cnt" style="padding:0">0 fish</span><span id="pts" style="padding:0"></span></p></div>
+<div id="race" hidden><div class="rw"><b id="rti">0.0</b><span id="rs">0 mph</span></div><div class="bar en" role="img" aria-label="Energy"><i id="ren"></i></div><div class="bar pg" id="rp" role="img" aria-label="Progress"></div><div class="rw sm"><span id="rd"></span><span id="rf"></span></div></div>
+<div id="big" aria-live="assertive"></div><div id="fade"></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="dock">
+<div id="style" class="panel" hidden>
+<label for="bird">Bird <select id="bird"><option>White pelican</option><option>Brown pelican</option><option>Flamingo</option><option>Puffin</option><option>Mallard</option><option>Toucan</option></select></label>
+<label for="bike">Bike <select id="bike"><option>Town bike</option><option>Road racer</option><option>Fat tyre</option><option>Penny-farthing</option><option>Chopper</option></select></label>
+<label for="pnt">Paint <select id="pnt"><option value="auto">Original</option><option>Red</option><option>Blue</option><option>Green</option><option>Yellow</option><option>Purple</option><option>Pink</option><option>Cream</option><option>Black</option></select></label>
+<label for="hatS">Hat <select id="hatS"><option value="auto">By weather</option><option>None</option><option>Straw hat</option><option>Helmet</option><option>Racing cap</option><option>Top hat</option><option>Flower crown</option><option>Crown</option><option>Bobble hat</option></select></label>
+<label for="eyeS">Glasses <select id="eyeS"><option>None</option><option>Sunglasses</option><option>Reading glasses</option><option>Goggles</option></select></label>
+<label for="scf">Scarf <select id="scf"><option>Navy</option><option>Red</option><option>Mustard</option><option>Green</option><option>Pink</option><option>Rainbow</option><option>None</option></select></label>
+<label for="lookS">Picture <select id="lookS"><option>Natural</option><option>Postcard</option><option>Comic</option><option>Painted</option><option>Noir</option><option>Neon</option><option>Pixels</option></select></label>
+<button id="mix">Surprise me</button>
+</div>
+<div id="audio" class="panel" hidden>
+<label for="tune">Music <select id="tune"><option>Off</option><option>Harbour jig</option><option>Reef twang</option><option>Slow tide bossa</option><option>Night coast</option><option>Pocket arcade</option><option>Drizzle lo-fi</option></select></label>
+<label for="vol">Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+<button id="snd" aria-pressed="false">Ride sounds: off</button>
+</div>
+<div id="ctl" class="panel" hidden>
+<label for="sns">Steering <select id="sns"><option>Gentle</option><option>Normal</option><option>Quick</option></select></label>
+<label for="asst">Follow the road <select id="asst"><option>On</option><option>Off</option></select></label>
+<label for="camS">Camera <select id="camS"><option>Lively</option><option>Steady</option></select></label>
+<button id="slo" aria-pressed="false" aria-keyshortcuts="T">Slow motion<kbd>T</kbd></button>
+<button id="home" aria-keyshortcuts="R">Back to road<kbd>R</kbd></button>
+<p class="keys"><b>Hop</b> hold it, then let go, to jump higher. <b>Drift</b> brake and steer at speed, then hold the turn. Keep sprinting and it shoots you out faster. <b>Trick</b> press Hop in the air: it spins after a jump and rolls in flight. Hold Brake too for a backflip. <b>Levels</b> hold Sprint to pedal and let go to get your energy back. Hold it in the air to glide. Back to road puts you behind the last obstacle for 3 seconds. <b>Gamepad</b> stick steers and pitches, triggers sprint and brake, A hops, B wheelies.</p>
+</div>
+<div id="world" class="panel" hidden>
+<label for="hour"><span id="clock">4:30 pm</span><input id="hour" type="range" min="0" max="24" step="0.05" value="16.5" aria-label="Time of day"></label>
+<label for="wx">Weather <select id="wx"><option value="auto">Auto</option><option>Fair</option><option>Cloudy</option><option>Rain</option><option>Storm</option><option>Fog</option></select></label>
+<label for="sea">Season <select id="sea"><option value="auto">Auto</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select></label>
+<label for="det">Detail <select id="det"><option value="auto">Auto</option><option>High</option><option>Low</option></select></label>
+</div>
+<button id="lt" aria-label="Steer left" aria-keyshortcuts="ArrowLeft A">◀</button>
+<button id="rt" aria-label="Steer right" aria-keyshortcuts="ArrowRight D">▶</button>
+<button id="br" aria-keyshortcuts="S ArrowDown">Brake<kbd>S</kbd></button>
+<button id="go" aria-pressed="false" aria-keyshortcuts="Space W ArrowUp">Sprint<kbd>Space</kbd></button>
+<button id="hop" aria-keyshortcuts="E">Hop<kbd>E</kbd></button>
+<button id="whl" aria-pressed="false" aria-keyshortcuts="Q">Wheelie<kbd>Q</kbd></button>
+<button id="fish" aria-keyshortcuts="F">Fish<kbd>F</kbd></button>
+<button id="bell" aria-keyshortcuts="B">Bell<kbd>B</kbd></button>
+<button id="view" aria-keyshortcuts="V">Side view</button>
+<button id="sb" aria-expanded="false" aria-controls="style">Style</button>
+<button id="wb" aria-expanded="false" aria-controls="world">World</button>
+<button id="ab" aria-expanded="false" aria-controls="audio">Sound</button>
+<button id="cb" aria-expanded="false" aria-controls="ctl">Controls</button>
+<button id="lvb" aria-haspopup="dialog" aria-keyshortcuts="N">Levels<kbd>N</kbd></button>
+<button id="rst">Restart</button>
+<button id="qt">Leave</button>
+<button id="pause" aria-keyshortcuts="P">Pause</button>
+</div>
+<div id="lv" class="sheet" role="dialog" aria-modal="true" aria-labelledby="lvh" hidden><div class="in"><h2 id="lvh">Levels</h2><p id="lvn" aria-live="polite"></p><div id="cards">
+<button class="card"><canvas aria-hidden="true"></canvas><strong>1. Harbour road</strong><span class="ds">570 yards. Steering, hopping and your first ramp</span><span class="bt"></span></button>
+<button class="card"><canvas aria-hidden="true"></canvas><strong>2. Rust wood</strong><span class="ds">850 yards. Logs, mud and narrow bridges</span><span class="bt"></span></button>
+<button class="card"><canvas aria-hidden="true"></canvas><strong>3. Broken canyon</strong><span class="ds">1,160 yards. Jumping gaps, crosswinds, tumbleweed</span><span class="bt"></span></button>
+<button class="card"><canvas aria-hidden="true"></canvas><strong>4. Frozen pass</strong><span class="ds">1,490 yards. Ice, snowballs and thin bridges</span><span class="bt"></span></button>
+<button class="card"><canvas aria-hidden="true"></canvas><strong>5. Fire mountain</strong><span class="ds">1,950 yards. Everything at once, over lava</span><span class="bt"></span></button>
+</div><div class="rowb"><button id="lvx">Back</button><button id="lve">Endless ride</button><button id="allo">Open every level</button></div></div></div>
+<div id="res" class="sheet" role="dialog" aria-modal="true" aria-labelledby="rh" hidden><div class="in small"><h2 id="rh"></h2><div id="rstar"></div><div id="rbody"></div><div class="rowb"><button id="rnext"></button><button id="ragain">Ride it again</button><button id="rlev">All levels</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script>
+/* The game lives in game/, one file per subject. They are plain scripts that share their names and run in this order. */
+const PARTS=['core','sky-sea','water','weather','clouds','coast','paint','sights',
+ 'lands','scans','bicycle','bikes','pelican','birds','clothes',
+ 'controls','music','picture','posing','particles','smoke','sunbeams','rain','solid','levels','blur',
+ 'ride','frame','menu','detail','start'];
+const $=i=>document.getElementById(i), T=window.THREE;let saved={},noGL=0;
+const main=async data=>{saved=data||{};
+ if(!T){$('say').textContent='The 3D library could not load. Reload to try again.';return}
+ try{await Promise.all(PARTS.map(p=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='game/'+p+'.js';s.async=false;s.onload=()=>noGL?no():ok();s.onerror=no;document.body.append(s)})))}
+ catch(e){$('say').textContent=noGL?'This page needs WebGL, which this browser has turned off.':'Part of the game could not load. Reload to try again.'}};
+if(window.claude?.hot?.ready)window.claude.hot.ready(main);else main(window.claude?.hot?.data);
+</script>
+</body>
+</html>

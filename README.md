@@ -14,6 +14,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `weather.js` | Time of day, weather, seasons, rain and snow |
 | `clouds.js` | 3D noise and clouds with real depth |
 | `coast.js` | Ground, road, leaves, grass and trees |
+| `mountains.js` | The mountain range: nested grids, ground cover, forest and blue distance |
 | `sdf.js` | Cliffs, sea stacks and islands shaped by distance fields |
 | `paint.js` | Glossy flake paint |
 | `sights.js` | Windmills, balloons, islands, boats and small life |
@@ -48,7 +49,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 
 ## Run it
 
-Open `index.html` in a browser. It needs an internet connection, because three.js and the Overpass font load from a CDN. Keep the `game/` and `scans/` folders next to it: `game/` is the code, and without `scans/` the ride still works, with simpler drawn scenery.
+Open `index.html` in a browser. It needs an internet connection, because three.js and the Overpass font load from a CDN. Keep the `game/`, `peaks/` and `scans/` folders next to it: `game/` is the code, `peaks/` the mountain heights, and without `scans/` the ride still works, with simpler drawn scenery.
 
 To serve it locally instead:
 
@@ -108,9 +109,55 @@ Drag to look around and scroll to zoom. Phones get a touch stick as well as the 
 
 - `index.html` and `game/`: the current version
 - `scans/`: the photoscanned rocks, plants and ground, one file each, loaded when a land needs them
-- `versions/`: the ten earlier versions, `v1` to `v10`. `v8` to `v10` need the `scans/` folder beside them, so copy one to the top folder to see it in full
+- `peaks/`: the heights of the mountain range, made by `tools/erode.mjs`
+- `tools/`: the erosion program. `node tools/erode.mjs` makes the range again in about a minute
+- `versions/`: every earlier version, each in its own folder, listed under [Versions](#versions)
 - `HISTORY.md`: the record of the Claude Code session that built it
 - `.claude/launch.json`: local preview server settings
+
+## Versions
+
+One version for each step. v1 to v4 came before the numbered steps, and v12 is the split into files, which sat between steps 7 and 8. Each version is also a git tag.
+
+| Version | Step | What it added |
+|---|---|---|
+| [v1](https://sudipking.github.io/Bird-on-the-Bike/versions/v1/) |  | The first ride |
+| [v2](https://sudipking.github.io/Bird-on-the-Bike/versions/v2/) |  | After a critical review |
+| [v3](https://sudipking.github.io/Bird-on-the-Bike/versions/v3/) |  | Fluid water, weather, seasons, more control |
+| [v4](https://sudipking.github.io/Bird-on-the-Bike/versions/v4/) |  | Solid world, birds, bikes, tricks and five levels |
+| [v5](https://sudipking.github.io/Bird-on-the-Bike/versions/v5/) | 1 | Photoscanned rocks, plants and ground |
+| [v6](https://sudipking.github.io/Bird-on-the-Bike/versions/v6/) | 2 | Clearcoat flake paint |
+| [v7](https://sudipking.github.io/Bird-on-the-Bike/versions/v7/) | 3 | Loading without freezing |
+| [v8](https://sudipking.github.io/Bird-on-the-Bike/versions/v8/) | 4 | Reflections |
+| [v9](https://sudipking.github.io/Bird-on-the-Bike/versions/v9/) | 5 | Road relief (parallax occlusion) |
+| [v10](https://sudipking.github.io/Bird-on-the-Bike/versions/v10/) | 6 | Light through leaves |
+| [v11](https://sudipking.github.io/Bird-on-the-Bike/versions/v11/) | 7 | Ripple simulation |
+| [v12](https://sudipking.github.io/Bird-on-the-Bike/versions/v12/) |  | The code split into separate files |
+| [v13](https://sudipking.github.io/Bird-on-the-Bike/versions/v13/) | 8 | Drift, smoke and clouds with volume |
+| [v14](https://sudipking.github.io/Bird-on-the-Bike/versions/v14/) | 9 | Sunbeams |
+| [v15](https://sudipking.github.io/Bird-on-the-Bike/versions/v15/) | 10 | Motion blur and faster bikes |
+| [v16](https://sudipking.github.io/Bird-on-the-Bike/versions/v16/) | 11 | Clear water |
+| [v17](https://sudipking.github.io/Bird-on-the-Bike/versions/v17/) | 12 | Rain on the graphics chip |
+| [v18](https://sudipking.github.io/Bird-on-the-Bike/versions/v18/) | 13 | Branching lightning |
+| [v19](https://sudipking.github.io/Bird-on-the-Bike/versions/v19/) | 14 | Distance field cliffs, trees and ivy |
+| [v20](https://sudipking.github.io/Bird-on-the-Bike/versions/v20/) | 15 | Villages and people |
+| [v21](https://sudipking.github.io/Bird-on-the-Bike/versions/v21/) | 16 | Building materials and faster loading |
+| [v22](https://sudipking.github.io/Bird-on-the-Bike/versions/v22/) | 17 | Hydraulic erosion |
+| [v23](https://sudipking.github.io/Bird-on-the-Bike/versions/v23/) | 18 | Geometry clipmaps |
+| [v24](https://sudipking.github.io/Bird-on-the-Bike/versions/v24/) | 19 | Texture splatting |
+| [v25](https://sudipking.github.io/Bird-on-the-Bike/) | 20 | Rayleigh scattering |
+
+`v3.1`, `v3.2` and `v3.3` in the same folder are saves from between v3 and v4: the solid world, the birds and bikes, and the tricks. v25 is the current version, so it is the page itself.
+
+## Mountains
+
+**Erosion.** The range was carved, not drawn. `tools/erode.mjs` lifts a block of land, lets rivers cut it down, lets steep slopes slide, and then drops 900,000 raindrops that each pick up silt and leave it where they slow down. That is where the gullies, the sharp ridges and the cones of silt at the foot come from. It runs ahead of time, and the game loads the result.
+
+**Clipmaps.** Six nested grids follow the camera, from 4 m squares close by to 128 m squares at the horizon. Each grid blends into the next, so there are no cracks. The range repeats every 8 km, so it never ends.
+
+**Ground cover.** The shader mixes grass, layered rock, scree, silt, streams and snow by height, slope and how the water ran. Woods of standing trees grow in the sheltered parts, with logged clearings, stumps and tracks. Each level has its own mix, and the seasons change it.
+
+**Blue distance.** Air scatters blue light about six times as strongly as red. The shader takes light away and adds sky light per colour along the line of sight, so far peaks turn blue by day and pink at dusk. The effect is six times stronger than real air, to suit a range that is only a few kilometres deep. Ridges shade each other, cloud shadows drift over the slopes, and mist lies low on clear mornings.
 
 ## Flake paint
 
