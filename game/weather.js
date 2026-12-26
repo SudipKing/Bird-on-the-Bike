@@ -12,7 +12,7 @@ const SV=[V(...SE[SN[sNow]][0]),C(SE[SN[sNow]][1]),C(SE[SN[sNow]][2]),SE[SN[sNow
 const weather=dt=>{if(LV);else if(wSel=='auto'&&(wT-=dt)<0){wNow=['Cloudy','Rain','Fair','Storm','Cloudy','Fog','Fair'][wi++%7];wT=wNow=='Fair'?60:38}if(!LV&&sSel=='auto'&&(sT-=dt)<0){sNow=(sNow+1)%4;sT=120}
  const w=LV&&LV.w||WX[wNow],s=LV&&LV.se||SE[SN[sNow]];for(let i=0;i<5;i++)W[i]=damp(W[i],w[i],.3,dt);tmp.set(...s[0]);SV[0].lerp(tmp,1-exp(-.35*dt));for(const i of[1,2])SV[i].lerp(col.set(s[i]),1-exp(-.35*dt));for(const i of[3,4,5])SV[i]=damp(SV[i],s[i],.35,dt);
  const cold=SV[5]>.5,pr=W[1];U.uGT.value.copy(SV[0]);U.uLA.value.copy(SV[1]);U.uLB.value.copy(SV[2]);U.uBare.value=SV[3];U.uFl.value=SV[4];U.uCloud.value=W[0];U.uMist.value=W[2];U.uWind.value=W[3];U.uAmp.value=W[4];U.uRain.value=cold?0:pr;
- U.uWet.value=damp(U.uWet.value,!cold&&pr>.12?1:0,pr>.12?.35:.05,dt);U.uSnow.value=damp(U.uSnow.value,cold?(pr>.12?1:.42):0,cold?.12:.3,dt);U.uFog.value=.0011+W[2]*W[2]*.017+pr*.0022;scene.fog.density=U.uFog.value;
+ U.uWet.value=damp(U.uWet.value,!cold&&pr>.12?1:0,pr>.12?.35:.05,dt);U.uSnow.value=damp(U.uSnow.value,cold?(pr>.12?1:.42):0,cold?.12:.3,dt);U.uFog.value=.00055+W[2]*W[2]*.017+pr*.0022;scene.fog.density=U.uFog.value;
  U.uBow.value=damp(U.uBow.value,U.uWet.value>.25&&pr<.3&&W[0]<.6?1:0,.4,dt);
  lightning(dt)};
 let disc=1;const g0=C('#fff'),setSky=()=>{let i=0;while(i<DAY.length-2&&DAY[i+1][0]<=hour)i++;const a=DAY[i],b=DAY[i+1],t=(hour-a[0])/(b[0]-a[0]),hz=U.uHor.value,ze=U.uZen.value,cl=W[0];

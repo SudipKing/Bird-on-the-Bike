@@ -94,7 +94,7 @@ const seaV=near=>({uniforms:U,defines:near?{NEAR:1}:{},
  c=mix(c,(uHor*.55+uSun*.42+.05)*day*(1.+.12*uCloud),clamp(foam,0.,.93)*step(.01,foam));
  if(uSM>1.5){float q=fb3(w.xz*.045+uT*vec2(.02,.013)+a.xy*.5),q2=fb3(w.xz*.21-uT*vec2(.03,.05));float ck=abs(q-.44)*1.7+.45*abs(q2-.44);c=mix(vec3(5.,1.25,.12),vec3(.5,.05,.01),smoothstep(.0,.07,ck));c=mix(c,vec3(.02,.012,.012)+uHor*.05,smoothstep(.05,.15,ck));c+=vec3(1.4,.3,.03)*smoothstep(26.,10.,d)*(.4+.4*sin(uT*.7+w.x*.3))*(1.-smoothstep(.1,.3,ck));}
  else if(uSM>.5){float q=fbm(w.xz*.013+uT*vec2(.012,.004)),q2=fb3(w.xz*.05+uT*vec2(.02,.01));float t=smoothstep(.25,.7,q*.75+q2*.3);c=mix(uSB,uSA,t)*(.55+.75*L*1.4)+uSun*.1*t+uHor*.18;}
- float fg=max(1.-exp(-D*.0009),1.-exp(-D*D*uFog*uFog));c=mix(c,uHor,fg);c+=uFlash*.12;gl_FragColor=vec4(c,1.);
+ float fg=max(1.-exp(-D*.00055),1.-exp(-D*D*uFog*uFog));c=mix(c,mix(uHor*vec3(.86,.91,1.),uHor,fg),fg);c+=uFlash*.12;gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`});

@@ -13,6 +13,11 @@ const DS={side:T.DoubleSide}, UP=V(0,1,0), Zv=V(0,0,1);
 const tmp=V(),tm2=V(),q=new T.Quaternion(),m4=new T.Matrix4();
 
 R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
+/* one air for the whole world: what other materials call fog also scatters blue */
+const AIR='vec3(5.8e-6,1.35e-5,3.31e-5)*6.';
+T.ShaderChunk.fog_fragment=`#ifdef USE_FOG
+ {float fa=1.-exp(-fogDensity*fogDensity*vFogDepth*vFogDepth);vec3 t=exp(-${AIR}*vFogDepth);gl_FragColor.rgb=mix(gl_FragColor.rgb*t+fogColor*vec3(.82,.88,1.)*(1.-t),fogColor,fa);}
+#endif`;
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(34,1,.05,16000);
 scene.fog=new T.FogExp2('#fff',.0011);
 const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
