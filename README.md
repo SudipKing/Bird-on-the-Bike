@@ -14,9 +14,11 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `weather.js` | Time of day, weather, seasons, rain and snow |
 | `clouds.js` | 3D noise and clouds with real depth |
 | `coast.js` | Ground, road, leaves, grass and trees |
+| `sdf.js` | Cliffs, sea stacks and islands shaped by distance fields |
 | `paint.js` | Glossy flake paint |
 | `sights.js` | Windmills, balloons, islands, boats and small life |
 | `lands.js` | Ground, sky and scenery of each level |
+| `foliage.js` | Trees, long grass and hanging ivy |
 | `scans.js` | Loads the photoscanned rocks, plants and ground |
 | `bicycle.js` | The town bike |
 | `bikes.js` | The other bikes |
@@ -153,6 +155,10 @@ Rain is simulated on the graphics chip. Up to 25,600 drops each have a place in 
 ## Lightning
 
 Bolts are fractals: the line from cloud to ground is broken in half again and again, and forks split off and break up the same way. A dim leader comes down first, then the channel lights two or three times. For that moment the flash is the sun, with its own hard shadows, and it lights the clouds from inside. Bolts prefer tall things such as the lighthouse, mills and trees, and thunder arrives late by the real distance. **Controls > Lightning > Soft glow** replaces the flashes with a slow, dim glow, and it is always soft when the system asks for reduced motion.
+
+## Cliffs, trees and ivy
+
+The rock is shaped with signed distance fields: blocks are blended, hollowed and worn into beds and cracks as plain numbers, and only then turned into a mesh. It makes the buttresses under the road, the arches and stacks out at sea, and all six islands, which step up from a sandy shelf in terraces of cliff. You can land on any of it. Trees grow limb by limb, with leaves at the tips that thin out in autumn. Long grass bends in the wind, and ivy hangs from the ledges, the garden walls and the houses. Everything is drawn as instances, in full near the bike and as a light copy further off.
 
 ## Scans
 

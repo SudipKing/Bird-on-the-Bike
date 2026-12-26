@@ -7,7 +7,7 @@ const gather=(X,Z)=>{nigh=[];const id=floor(X/LEN);for(const c of chunks)if(abs(
  for(const s of stones)if(!LV&&s.n>=0){const p=s.g.position;if(abs(p.x-X)<5)nigh.push({k:'stone',x:p.x,z:p.z,r:.2,y0:p.y-1,y1:p.y+.62})}
  if(LV)for(const o of Race.near())if(abs(o.x-X)<o.r+4&&abs(o.z-Z)<o.r+4)nigh.push(o);
  isleP=null;if(!LV&&S.lat<-34)for(const i of isles){const p=i.g.position,dx=X-p.x,dz=Z-p.z;if(i.boat){if(abs(dx)<9&&abs(dz)<9)nigh.push({k:'boat',x:p.x,z:p.z,r:2,y0:-2,y1:6})}
-  else{const h=topAt(i.hg,dx,dz);if(i.n==2)nigh.push({k:'light',x:p.x,z:p.z,r:2.7,y0:0,y1:lhTop+1});if(h>-90){const e=.6,q1=(a,b)=>{const v=topAt(i.hg,dx+a,dz+b);return v<-90?h:v};isleP={h,gx:(q1(e,0)-q1(-e,0))/e/2,gz:(q1(0,e)-q1(0,-e))/e/2,X,Z}}}}};
+  else{const h=topAt(i.hg,dx,dz);for(const o of i.sol)if(abs(o.x-dx)<6&&abs(o.z-dz)<6)nigh.push({...o,x:p.x+o.x,z:p.z+o.z});if(i.n==2)nigh.push({k:'light',x:p.x,z:p.z,r:2.7,y0:0,y1:lhTop+1});if(h>-90){const e=.6,q1=(a,b)=>{const v=topAt(i.hg,dx+a,dz+b);return v<-90?h:v};isleP={h,gx:(q1(e,0)-q1(-e,0))/e/2,gz:(q1(0,e)-q1(0,-e))/e/2,X,Z}}}}};
 const roof=(o,u,w)=>o.ye+(o.yr-o.ye)*(1-min(1,abs(w)/o.hz));
 /* height of whatever holds you up here: ground, island, low rock, or a rock or roof you are already above */
 const cragY=(o,dx,dz)=>{const y=topAt(o.hg,(dx*o.ca-dz*o.sa)/o.sx,(dx*o.sa+dz*o.ca)/o.sz);return y<-90?-99:o.y+y*o.sy};
