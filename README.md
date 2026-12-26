@@ -64,7 +64,7 @@ Drag to look around and scroll to zoom. Phones get a touch stick as well as the 
 
 - `index.html`: the current version, with all the code in it
 - `scans/`: the photoscanned rocks, plants and ground, one file each, loaded when a land needs them
-- `versions/`: the nine earlier versions, `v1` to `v9`. `v8` and `v9` need the `scans/` folder beside them, so copy one to the top folder to see it in full
+- `versions/`: the ten earlier versions, `v1` to `v10`. `v8` to `v10` need the `scans/` folder beside them, so copy one to the top folder to see it in full
 - `HISTORY.md`: the record of the Claude Code session that built it
 - `.claude/launch.json`: local preview server settings
 
@@ -83,6 +83,10 @@ The road surface has depth (parallax occlusion mapping). Each pixel follows the 
 ## Leaves in the light
 
 Sunlight passes through leaves, fir boughs, grass, flowers and ferns. Each leaf works out how much foliage stands between it and the sun, so crowns glow at the rim, stay dark inside, and light up most when you look towards the sun through them. Leaf edges are smoothed as well.
+
+## Splashes and ripples
+
+The water around the rider is a real simulation: a wave equation stepped on the graphics card 60 times a second, 512 by 512 cells of 5 cm. The rings, the wake and the hole left by a landing lift the surface itself, not only its shading. Hitting the water throws up a thin sheet that tears into fingers and drops, a jet rises as the hole closes, and every larger drop makes a ring of its own where it falls back. The puddles on a wet road are part of the same simulation, so wheels splash through them and leave rings.
 
 ## Scans
 
