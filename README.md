@@ -2,9 +2,43 @@
 
 A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sprint until the wings open and it flies, or play five levels with a finish line.
 
+## The files
+
+`index.html` holds only the page and a short main script, which starts the parts in `game/` in this order. They are plain scripts that share their names, so there is no build step.
+
+| File | What it does |
+|---|---|
+| `core.js` | Renderer, maths helpers and mesh building |
+| `sky-sea.js` | Sky, sun, sea and the shape of the road |
+| `water.js` | Ripple simulation, mirrors and reflections |
+| `weather.js` | Time of day, weather, seasons, rain and snow |
+| `coast.js` | Ground, road, leaves, grass and trees |
+| `paint.js` | Glossy flake paint |
+| `sights.js` | Windmills, balloons, islands, boats and small life |
+| `lands.js` | Ground, sky and scenery of each level |
+| `scans.js` | Loads the photoscanned rocks, plants and ground |
+| `bicycle.js` | The town bike |
+| `bikes.js` | The other bikes |
+| `pelican.js` | The pelican |
+| `birds.js` | The other birds |
+| `clothes.js` | Hats, glasses, scarves and the thrown fish |
+| `controls.js` | State, keyboard, touch, gamepad and menus |
+| `music.js` | Music, sounds and the camera drag |
+| `picture.js` | Picture effects and styles |
+| `posing.js` | How the bird sits, pedals and flaps |
+| `particles.js` | Spray, splashes, dust, feathers and fish |
+| `solid.js` | What is solid, crashes, sheep, flock and tricks |
+| `levels.js` | The five courses and their obstacles |
+| `ride.js` | One step of the ride: steering, speed, flight, water |
+| `frame.js` | Camera, drawing one picture and the main loop |
+| `menu.js` | Level menu, results and the window.ride handle |
+| `detail.js` | Fine surface detail on birds and bikes |
+| `start.js` | Loading bar and start |
+| `style.css` | How the buttons and panels look |
+
 ## Run it
 
-Open `index.html` in a browser. It needs an internet connection, because three.js and the Overpass font load from a CDN. Keep the `scans/` folder next to it: without it the ride still works, with simpler drawn scenery.
+Open `index.html` in a browser. It needs an internet connection, because three.js and the Overpass font load from a CDN. Keep the `game/` and `scans/` folders next to it: `game/` is the code, and without `scans/` the ride still works, with simpler drawn scenery.
 
 To serve it locally instead:
 
@@ -62,7 +96,7 @@ Drag to look around and scroll to zoom. Phones get a touch stick as well as the 
 
 ## Files
 
-- `index.html`: the current version, with all the code in it
+- `index.html` and `game/`: the current version
 - `scans/`: the photoscanned rocks, plants and ground, one file each, loaded when a land needs them
 - `versions/`: the ten earlier versions, `v1` to `v10`. `v8` to `v10` need the `scans/` folder beside them, so copy one to the top folder to see it in full
 - `HISTORY.md`: the record of the Claude Code session that built it
