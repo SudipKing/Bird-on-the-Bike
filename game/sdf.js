@@ -31,14 +31,15 @@ const CRAG=[
  (x,y,z)=>{const d=smin(sBox(x,y-3.4,z,7.2,5.2,1.9+.25*x*.2,.7),sBox(x+5,y-1,z,2.8,3.2,2.6,.6),1);return smax(d,-(hypot((x-1.2)/3.1,(y-1.6)/4.1,z/9)-1)*3,.7)},
  (x,y,z)=>{const u=x-.09*y,w=z+.05*y;return smin(max(hypot(u,w)-2.5+.11*y-.5*sin(y*.9),y-9.4,-y-3),hypot(x+.7,(y+.6)*1.6,z)-3.9,1.2)},
  (x,y,z)=>{let d=9;for(let i=0;i<7;i++){const a=i*2.4,r=i?1.3+.62*i:0,q1=x-cos(a)*r*1.35,s=z-sin(a)*r*.62,t=y-.6-(i?0:1.3)-.5*rnd(i,5),c=cos(a*2),e=sin(a*2),h=1.5+.9*rnd(i,3);d=min(d,sBox(q1*c+s*e,t+.25*q1,s*c-q1*e,h*1.2,h,h*.95,.35))}return d}];
-const cragOf=(i,h)=>{const f=CRAG[i],o=nets((x,y,z)=>{const d=f(x,y,z);return abs(d)>4?d:d+erode(x+i*31,y,z,.62)},[-9.6,-3,-5.6],[9.6,11.4,5.6],h);rockTint(o.g,(x,y,z,n)=>{const b=n3(x*.5+i*9,y*1.3,z*.5),m=n3(x*.35,y*.35+20,z*.35);col.set('#a08d78').lerp(C('#6f6258'),b).lerp(C('#c3ab8a'),ss(.5,.9,m)*.6);if(n>.55&&y>2)col.lerp(C('#6d7f3c'),ss(.55,.85,n)*ss(.3,.6,m+.12)*.9);if(y<.6)col.multiplyScalar(mix(.45,1,ss(-.2,.6,y)))});return o};
+const cragOf=(i,h)=>{const f=CRAG[i],o=nets((x,y,z)=>{const d=f(x,y,z);return abs(d)>2.8?d:d+erode(x+i*31,y,z,.62)},[-9.6,-3,-5.6],[9.6,11.4,5.6],h);rockTint(o.g,(x,y,z,n)=>{const b=n3(x*.5+i*9,y*1.3,z*.5),m=n3(x*.35,y*.35+20,z*.35);col.set('#a08d78').lerp(C('#6f6258'),b).lerp(C('#c3ab8a'),ss(.5,.9,m)*.6);if(n>.55&&y>2)col.lerp(C('#6d7f3c'),ss(.55,.85,n)*ss(.3,.6,m+.12)*.9);if(y<.6)col.multiplyScalar(mix(.45,1,ss(-.2,.6,y)))});return o};
 const crags=CRAG.map((_,i)=>{const n=cragOf(i,.47),f=cragOf(i,.95);return{n:n.g,f:f.g,hg:n.hg}});
 /* an island: terraces of cliff stepping up to a green top, on a skirt of sand that runs out under the water */
-const isleOf=(s,i,vox)=>{const a=s,b=s*.6,H=s*.36,lh=i==2,k0=clamp(s/60,.75,1.6),HT=[.34,.62,.84,1.02].map(v=>v*H),IN=[0,.13,.3,.5].map(v=>v*b),ox=i*37,o=nets((x,y,z)=>{
-  const an=Math.atan2(z/b,x/a),r=hypot(x/a,z/b),w=(n3(cos(an)*2.3+ox+9,sin(an)*2.3+9,4)-.5)*.46+(n3(cos(an)*6+ox+9,sin(an)*6+9,14)-.5)*.17,e=(r-.86-w)*b;
+const isleOf=(s,i,vox)=>{const a=s,b=s*.6,H=s*.36,lh=i==2,k0=clamp(s/60,.75,1.6),HT=[.34,.62,.84,1.02].map(v=>v*H),IN=[0,.13,.3,.5].map(v=>v*b),ox=i*37;/* what depends only on the place, not the height, is worked out once per column */let cz=NaN,cc=[];const colm=(x,z)=>{
+  const an=Math.atan2(z/b,x/a),r=hypot(x/a,z/b);if((r-1.2)*b>30)return{e:99};const w=(n3(cos(an)*2.3+ox+9,sin(an)*2.3+9,4)-.5)*.46+(n3(cos(an)*6+ox+9,sin(an)*6+9,14)-.5)*.17,e=(r-.86-w)*b,q=[];if(e<=26)for(let k=0;k<4;k++)q.push(e+IN[k]+(n3(x*.03+ox,k*9.3,z*.03)-.5)*b*.34*(k?1:.3),HT[k]*(1+(n3(x*.018+ox,k*5+40,z*.018)-.5)*.5));return{e,q,s:1.1+max(e,-3)*.2+(n3(x*.12+ox,3,z*.12)-.5)*1.3}};
+ const o=nets((x,y,z)=>{if(z!==cz){cz=z;cc=[]}const m=Math.round((x+a*1.1+24)/vox),p=cc[m]||(cc[m]=colm(x,z)),e=p.e;
   if(e>26||y>H*1.25+3)return max(min(e,y),.5+max(0,y+8));
-  let d=99;for(let k=0;k<4;k++){const u=(n3(x*.03+ox,k*9.3,z*.03)-.5)*b*.34*(k?1:.3),t=HT[k]*(1+(n3(x*.018+ox,k*5+40,z*.018)-.5)*.5);let c=smax(e+IN[k]+u,y-t,1.4*k0);d=smin(d,c,1.1*k0)}
+  let d=99;for(let k=0;k<4;k++)d=smin(d,smax(p.q[k*2],y-p.q[k*2+1],1.4*k0),1.1*k0);
   if(lh)d=smin(d,smax(hypot(x,z)-13,y-H*1.0,1.5),2);
   const flat=lh?ss(15,9,hypot(x,z)):0;if(abs(d)<5*k0)d+=erode(x+ox,y,z+ox,k0)*(1-.94*flat);
-  const sand=y+1.1+max(e,-3)*.2+(n3(x*.12+ox,3,z*.12)-.5)*1.3;return smin(d,sand,.8)},[-a*1.1-24,-6.5,-b*1.12-22],[a*1.1+24,H*1.25+3,b*1.12+22],vox);
+  return smin(d,y+p.s,.8)},[-a*1.1-24,-6.5,-b*1.12-22],[a*1.1+24,H*1.25+3,b*1.12+22],vox);
  rockTint(o.g,(x,y,z,n)=>{const m=n3(x*.06+ox,y*.1,z*.06),q1=n3(x*.3+ox,y*.3,z*.3);if(y<1.2&&n>.6)col.set('#e6cf9d').lerp(C('#4f6b3e'),y<-1?ss(.5,.75,m)*.6:0);else col.set('#77884a').lerp(C('#5c7142'),m).lerp(C('#a08c74').lerp(C('#6f6056'),q1),ss(.82,.55,n));if(y>-.4&&y<1.4&&n<.7)col.multiplyScalar(.55);if(y<-1.6)col.multiplyScalar(.04+.96*ss(-5.4,-1.6,y))});return o};

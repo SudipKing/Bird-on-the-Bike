@@ -1,7 +1,7 @@
 /* materials.js: plaster, roof tiles, wood, stone, paint and straw with relief and shine of their own */
 /* ---------- the textures, worked out from a height for every point ---------- */
 /* layers: 0 plaster, 1 roof tiles, 2 wood (grain along the first direction), 3 stone blocks, 4 paint, 5 straw. One picture keeps slope, roughness and shade, the other the colour */
-const MS=256,MNL=6,matTex=(()=>{const A=new Uint8Array(MS*MS*4*MNL),B=new Uint8Array(MS*MS*4*MNL),h=new Float32Array(MS*MS),al=new Float32Array(MS*MS*3),ro=new Float32Array(MS*MS);
+const MS=256,MNL=6,matTex=(()=>{const wait=()=>new Promise(f=>setTimeout(f,0)),A=new Uint8Array(MS*MS*4*MNL).fill(128),B=new Uint8Array(MS*MS*4*MNL).fill(128),h=new Float32Array(MS*MS),al=new Float32Array(MS*MS*3),ro=new Float32Array(MS*MS);
  const vn2=(x,y,p,q1,s)=>{const i=floor(x),j=floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g),m=(a,n)=>(a%n+n)%n,H1=(a,b)=>N3D[(m(a,p)*73+m(b,q1)*157+s*911)&32767];return mix(mix(H1(i,j),H1(i+1,j),u),mix(H1(i,j+1),H1(i+1,j+1),u),v)},
  fb=(u,v,a,b,s,o=3)=>{let t=0,k=.5;for(let i=0;i<o;i++){t+=k*vn2(u*a,v*b,a,b,s+i);a*=2;b*=2;k*=.5}return t/(1-Math.pow(.5,o))},
  F2=[(u,v)=>{const a=fb(u,v,5,5,1,4),t=fb(u,v,4,22,2,2),k=.93+.13*a,d=.05*fb(u,v,3,6,5,3);return[.35*a+.22*t+.12*fb(u,v,60,60,6,1),k-d*.6,k-d,k-d*1.7,.93]},
@@ -10,9 +10,10 @@ const MS=256,MNL=6,matTex=(()=>{const A=new Uint8Array(MS*MS*4*MNL),B=new Uint8A
   (u,v)=>{const r=v*4,j=floor(r),g=r-j,o=(j&1)*.5+.12*N3D[j*31&1023],n=2,c=u*n+o,i=floor(c),f=c-i,w=.012+.012*fb(u,v,9,9,40,2),a=ss(w,w+.05,min(f,1-f)*.75)*ss(w*1.4,w*1.4+.09,min(g,1-g)),t=N3D[((i%n+n)%n)*53+j*19+400],m=fb(u,v,14,14,30,3),k=mix(.78,.84+.3*t,a)*(.8+.4*m);return[a*(1.7+.5*t)+.7*m*a+.3*fb(u,v,40,40,33,2),k*(1+.05*t),k,k*(.98-.05*t),.88]},
   (u,v)=>{const a=fb(u,v,16,16,50,2),c=ss(.77,.82,fb(u,v,7,7,55,3)),k=.98+.04*a-.2*c;return[.12*a-.35*c,k,k,k,.34+.5*c]},
   (u,v)=>{const a=fb(u,v,60,5,60,2),b=fb(u,v,9,70,64,2),l=max(a,b),k=.55+.85*l;return[1.5*l,k,k*.98,k*.86,.95]}],REL=[2.2,5,2.4,4.6,1.2,3.6];
- for(let L=0;L<MNL;L++){let lo=9,hi=-9;for(let y=0,o=0;y<MS;y++)for(let x=0;x<MS;x++,o++){const q1=F2[L](x/MS,y/MS);h[o]=q1[0];lo=min(lo,q1[0]);hi=max(hi,q1[0]);al[o*3]=q1[1];al[o*3+1]=q1[2];al[o*3+2]=q1[3];ro[o]=q1[4]}
-  for(let y=0,o=0;y<MS;y++)for(let x=0;x<MS;x++,o++){const k=REL[L],dx=(h[y*MS+(x+1)%MS]-h[y*MS+(x+MS-1)%MS])*k,dy=(h[((y+1)%MS)*MS+x]-h[((y+MS-1)%MS)*MS+x])*k,l=1/Math.sqrt(dx*dx+dy*dy+1),p=(L*MS*MS+o)*4;A[p]=127.5-dx*l*127;A[p+1]=127.5-dy*l*127;A[p+2]=255*clamp(ro[o],0,1);A[p+3]=255*(.35+.65*(h[o]-lo)/(hi-lo+1e-4));for(let j=0;j<3;j++)B[p+j]=clamp(al[o*3+j]*127.5,0,255);B[p+3]=255}}
- return[A,B].map(d=>{const t=new T.DataArrayTexture(d,MS,MS,MNL);t.format=T.RGBAFormat;t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t})})();
+ /* a few rows at a time while the loading bar is up, so the page never locks */
+ (async()=>{for(let L=0;L<MNL;L++){let lo=9,hi=-9,t0=performance.now();for(let y=0,o=0;y<MS;y++){if(performance.now()-t0>12){await wait();t0=performance.now()}for(let x=0;x<MS;x++,o++){const q1=F2[L](x/MS,y/MS);h[o]=q1[0];lo=min(lo,q1[0]);hi=max(hi,q1[0]);al[o*3]=q1[1];al[o*3+1]=q1[2];al[o*3+2]=q1[3];ro[o]=q1[4]}}
+  for(let y=0,o=0;y<MS;y++)for(let x=0;x<MS;x++,o++){const k=REL[L],dx=(h[y*MS+(x+1)%MS]-h[y*MS+(x+MS-1)%MS])*k,dy=(h[((y+1)%MS)*MS+x]-h[((y+MS-1)%MS)*MS+x])*k,l=1/Math.sqrt(dx*dx+dy*dy+1),p=(L*MS*MS+o)*4;A[p]=127.5-dx*l*127;A[p+1]=127.5-dy*l*127;A[p+2]=255*clamp(ro[o],0,1);A[p+3]=255*(.35+.65*(h[o]-lo)/(hi-lo+1e-4));for(let j=0;j<3;j++)B[p+j]=clamp(al[o*3+j]*127.5,0,255);B[p+3]=255}await wait()}for(const t of tx)t.needsUpdate=true})();
+ const tx=[A,B].map(d=>{const t=new T.DataArrayTexture(d,MS,MS,MNL);t.format=T.RGBAFormat;t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t});return tx})();
 /* Each corner of a building knows what it is made of. The picture is laid on from the side it faces, or wound round for towers, so nothing stretches */
 const matH=s=>{s.uniforms.uMA={value:matTex[0]};s.uniforms.uMB={value:matTex[1]};after(s,`vUp=normal.y;vRn=0.;{mat3 km=mat3(modelMatrix);vId=vec2(0.);
  #ifdef USE_INSTANCING
