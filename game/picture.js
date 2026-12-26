@@ -1,12 +1,12 @@
 /* picture.js: picture effects and styles */
 /* ---------- the picture: light spills, shafts, and a choice of styles ---------- */
 const LOOKS=['Natural','Postcard','Comic','Painted','Noir','Neon','Pixels'];let lookN=0;
-const post=(()=>{const RT=(o={})=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,depthBuffer:false,...o});const main=RT({depthBuffer:true,samples:4,depthTexture:new T.DepthTexture(4,4,T.UnsignedIntType)}),fog=RT(),q1=RT(),q2=RT(),e1=RT(),e2=RT(),ray=RT();
+const post=(()=>{const RT=(o={})=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,depthBuffer:false,...o});const main=RT({depthBuffer:true,samples:4,depthTexture:new T.DepthTexture(4,4,T.UnsignedIntType)}),fog=RT(),q1=RT(),q2=RT(),e1=RT(),e2=RT(),ray=RT(),ra2=RT();
  const VS='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',S1=new T.Scene(),quad=new T.Mesh(new T.PlaneGeometry(2,2));quad.frustumCulled=false;S1.add(quad);
  const mk=(uniforms,f)=>new T.ShaderMaterial({uniforms,vertexShader:VS,fragmentShader:'varying vec2 u;uniform sampler2D tA;uniform vec2 uP;'+f,depthTest:false,depthWrite:false,blending:T.NoBlending});
  const bright=mk({tA:{value:null},uP:{value:new T.Vector2()}},'void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=(vec2(float(i-(i/2)*2),float(i/2))-.5)*uP*2.;c+=min(texture2D(tA,u+o).rgb,vec3(7.));}c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(1.4,3.4,l),1.);}');
  const blur=mk({tA:{value:null},uP:{value:new T.Vector2()}},'void main(){vec3 c=texture2D(tA,u).rgb*.227;c+=(texture2D(tA,u+uP*1.385).rgb+texture2D(tA,u-uP*1.385).rgb)*.316;c+=(texture2D(tA,u+uP*3.23).rgb+texture2D(tA,u-uP*3.23).rgb)*.0703;gl_FragColor=vec4(c,1.);}');
- const rays=mk({tA:{value:null},uP:{value:new T.Vector2()}},'void main(){vec2 d=(uP-u)/18.;vec2 p=u;vec3 c=vec3(0.);float w=1.;for(int i=0;i<16;i++){p+=d;c+=texture2D(tA,p).rgb*w;w*=.93;}gl_FragColor=vec4(c/16.,1.);}');
+ let air;/* made on first use, because the beams live in a later file */const airM=()=>air||(air=mk(beamU,beamF));
  const cu={tA:{value:null},uP:{value:new T.Vector2()},tB:{value:null},tC:{value:null},tR:{value:null},uB:{value:1},uRa:{value:0},uL:{value:0},tF:{value:null},uFo:{value:0},uAA:{value:0},uT:U.uT,uNight:U.uNight};
  const comp=mk(cu,`uniform sampler2D tB,tC,tR,tF;uniform float uFo,uB,uRa,uL,uT,uNight,uAA;
  float lu(vec3 c){return dot(c,vec3(.3,.59,.11));}float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -32,9 +32,10 @@ const post=(()=>{const RT=(o={})=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatT
   else{vec2 q=mod(floor(u/uP/px),4.);float b=mod(q.x*2.+q.y*3.+floor(q.x*.5)*floor(q.y*.5)*5.,16.)/16.-.47;c=mix(vec3(l),c,1.3);c=floor(c*7.+.5+b*.9)/7.;}
   gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
  const run=(m,a,t,x,y)=>{m.uniforms.tA.value=a;m.uniforms.uP.value.set(x,y);quad.material=m;R.setRenderTarget(t);R.render(S1,ripC)};const sp=V();
- return{size:(w,h)=>{const a=max(1,w>>2),b=max(1,h>>2);main.setSize(w,h);fog.setSize(max(1,w>>1),max(1,h>>1));q1.setSize(a,b);q2.setSize(a,b);ray.setSize(a,b);e1.setSize(max(1,a>>1),max(1,b>>1));e2.setSize(max(1,a>>1),max(1,b>>1))},smooth:n=>{cu.uAA.value=n?0:1;if(main.samples!=n){main.samples=n;main.dispose()}},
-  warm:async()=>{for(const m of[bright,rays,comp,cu.isMaterial?cu:null])if(m&&m.isMaterial){quad.material=m;R.setRenderTarget(m==comp?null:q1);R.compile(S1,ripC)}R.setRenderTarget(fog);R.compile(fumeS,cam);R.setRenderTarget(cloudRT[2]);R.compile(cloudS,ripC);R.setRenderTarget(null)},
+ return{size:(w,h)=>{const a=max(1,w>>2),b=max(1,h>>2);main.setSize(w,h);fog.setSize(max(1,w>>1),max(1,h>>1));q1.setSize(a,b);q2.setSize(a,b);ray.setSize(a,b);ra2.setSize(a,b);e1.setSize(max(1,a>>1),max(1,b>>1));e2.setSize(max(1,a>>1),max(1,b>>1))},smooth:n=>{cu.uAA.value=n?0:1;if(main.samples!=n){main.samples=n;main.dispose()}},
+  warm:async()=>{for(const m of[bright,airM(),comp,cu.isMaterial?cu:null])if(m&&m.isMaterial){quad.material=m;R.setRenderTarget(m==comp?null:q1);R.compile(S1,ripC)}R.setRenderTarget(fog);R.compile(fumeS,cam);R.setRenderTarget(cloudRT[2]);R.compile(cloudS,ripC);R.setRenderTarget(null)},
   show:()=>{const w=main.width,h=main.height;R.setRenderTarget(main);R.render(scene,cam);fumeDraw(fog,main.depthTexture);cu.uFo.value=fumeOn;cu.tF.value=fog.texture;const rich=det!='Low';cu.uB.value=rich?1:0;cu.uRa.value=0;
-   if(rich){run(bright,main.texture,q1,1/w,1/h);sp.copy(U.uDir.value).multiplyScalar(500).add(cam.position).project(cam);const f=sp.z<1?ss(1.5,.8,max(abs(sp.x),abs(sp.y)))*U.uDisc.value*(1-U.uNight.value*.7):0;if(f>.01){run(rays,q1.texture,ray,sp.x*.5+.5,sp.y*.5+.5);cu.uRa.value=f*.75}
+   if(rich){run(bright,main.texture,q1,1/w,1/h);sp.copy(U.uDir.value).multiplyScalar(500).add(cam.position).project(cam);const f=sp.z<1?ss(1.9,.9,max(abs(sp.x),abs(sp.y)))*(.25+.75*U.uDisc.value)*(1-U.uNight.value*.75):0;
+    beams();beamU.uSp.value.set(sp.x*.5+.5,sp.y*.5+.5,f>.01?f*.62:0);beamU.tD.value=main.depthTexture;cu.uRa.value=1;run(airM(),main.texture,ray,1/w,1/h);run(blur,ray.texture,ra2,.8/ray.width,0);run(blur,ra2.texture,ray,0,.8/ray.height);
     run(blur,q1.texture,q2,1/q1.width,0);run(blur,q2.texture,q1,0,1/q1.height);run(blur,q1.texture,e1,1/e1.width,0);run(blur,e1.texture,e2,0,1/e1.height);run(blur,e2.texture,e1,2/e1.width,0);run(blur,e1.texture,e2,0,2/e1.height)}
    cu.tB.value=q1.texture;cu.tC.value=e2.texture;cu.tR.value=ray.texture;cu.uL.value=lookN;run(comp,main.texture,null,1/w,1/h)}}})();

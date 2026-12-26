@@ -29,6 +29,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `posing.js` | How the bird sits, pedals and flaps |
 | `particles.js` | Spray, splashes, dust, feathers and fish |
 | `smoke.js` | Smoke and dust in 3D that catches the light |
+| `sunbeams.js` | Sunlight you can see in the air |
 | `solid.js` | What is solid, crashes, sheep, flock and tricks |
 | `levels.js` | The five courses and their obstacles |
 | `ride.js` | One step of the ride: steering, speed, flight, water |
@@ -129,6 +130,10 @@ The water around the rider is a real simulation: a wave equation stepped on the 
 Brake and steer at speed and the back wheel steps out. Hold the turn to keep the drift, steer the other way to widen it, and sprint out of it for a push. Smoke, dust and powder snow are balls of real volume: the shader walks through each one, reads a block of 3D noise and works out how much sun reaches every step, so a cloud of tyre smoke has a bright side and a dark side and glows with the sun behind it. The volcano's plume is made the same way.
 
 The clouds are a layer of the same 3D noise, marched through with rays towards the sun. They move slowly, so the map of the sky is redrawn one strip a frame, which costs next to nothing, and the sea and the paint mirror the same clouds.
+
+## Sunbeams
+
+For every point of a quarter-size picture the shader walks from the eye into the scene and asks at each step whether the sun reaches that bit of air. Tree crowns near the rider block it, except through gaps between the leaves, so beams slant down between the real trees. Broken cloud lets light down in shafts over the sea, anything in front of the sun throws a dark ray, and at night the headlamp lights a cone in the air. Mist makes all of it thicker.
 
 ## Scans
 

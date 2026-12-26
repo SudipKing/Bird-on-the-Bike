@@ -17,7 +17,7 @@ fragmentShader:`precision highp sampler3D;varying vec2 u;uniform sampler3D tN;un
  const float R0=70.,H0=1.,H1=2.3;
  float hgt(vec3 p){return (length(p+vec3(0.,R0,0.))-R0-H0)/(H1-H0);}
  float dens(vec3 p,bool fine){float h=hgt(p);if(h<0.||h>1.)return 0.;vec3 q=p*.105+vec3(uM,0.,uM*.35);
-  float big=textureLod(tN,q*.31+.37,0.).r,n=textureLod(tN,q,0.).r*.72+big*.28,cov=mix(.42,.2,uC)-(big-.45)*.5;
+  float big=textureLod(tN,q*.31+.37,0.).r,n=textureLod(tN,q,0.).r*.72+big*.28,cov=mix(.468,.2,uC)-(big-.45)*.5;
   float top=mix(1.,.35,h)*smoothstep(0.,.12,h)*smoothstep(1.,.55,h);float d=n-cov-(1.-top)*mix(.24,.12,uC);if(d<=0.)return 0.;
   if(fine){float g=textureLod(tN,q*2.9+vec3(0.,uM*.5,0.),0.).g,k=1.-smoothstep(.02,.3,d);d-=(1.-g)*.2*k;g=textureLod(tN,q*7.7,0.).g;d-=(1.-g)*.1*k;}
   return clamp(d*11.,0.,1.);}
