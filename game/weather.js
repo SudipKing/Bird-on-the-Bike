@@ -7,21 +7,21 @@ let hour=Number.isFinite(saved.hour)?clamp(saved.hour,0,24):16.5, envHour=-9;
 const WX={Fair:[0,0,0,.25,.6],Cloudy:[.5,0,.08,.5,.95],Rain:[.8,.55,.25,.65,1.2],Storm:[1,1,.35,1,2.1],Fog:[.45,0,1,.08,.4]},W=[...WX.Fair];
 /* grass tint, two leaf colours, bare branches, flowers, winter */
 const SE={Spring:[[.86,1.1,.72],'#a9cc62','#f2b6cd',0,1.15,0],Summer:[[1,1,1],'#5f8a3a','#7f9c44',0,.75,0],Autumn:[[1.14,.9,.6],'#dd8a2c','#b8432a',.22,.15,0],Winter:[[.86,.85,.76],'#8d7c62','#7b6d58',.86,0,1]},SN=Object.keys(SE);
-const pick=(v,l,d)=>v==='auto'||l.includes(v)?v:d;let wSel=pick(saved.w,Object.keys(WX),'auto'),sSel=pick(saved.s,SN,'auto'),wNow=wSel=='auto'?'Fair':wSel,sNow=sSel=='auto'?1:SN.indexOf(sSel),wT=50,sT=120,wi=0,frost=0,bolt=6,thunder=-1,envC=-9;
+const pick=(v,l,d)=>v==='auto'||l.includes(v)?v:d;let wSel=pick(saved.w,Object.keys(WX),'auto'),sSel=pick(saved.s,SN,'auto'),wNow=wSel=='auto'?'Fair':wSel,sNow=sSel=='auto'?1:SN.indexOf(sSel),wT=50,sT=120,wi=0,frost=0,envC=-9;
 const SV=[V(...SE[SN[sNow]][0]),C(SE[SN[sNow]][1]),C(SE[SN[sNow]][2]),SE[SN[sNow]][3],SE[SN[sNow]][4],SE[SN[sNow]][5]];for(let i=0;i<5;i++)W[i]=WX[wNow][i];if(SV[5])U.uSnow.value=.5;
 const weather=dt=>{if(LV);else if(wSel=='auto'&&(wT-=dt)<0){wNow=['Cloudy','Rain','Fair','Storm','Cloudy','Fog','Fair'][wi++%7];wT=wNow=='Fair'?60:38}if(!LV&&sSel=='auto'&&(sT-=dt)<0){sNow=(sNow+1)%4;sT=120}
  const w=LV&&LV.w||WX[wNow],s=LV&&LV.se||SE[SN[sNow]];for(let i=0;i<5;i++)W[i]=damp(W[i],w[i],.3,dt);tmp.set(...s[0]);SV[0].lerp(tmp,1-exp(-.35*dt));for(const i of[1,2])SV[i].lerp(col.set(s[i]),1-exp(-.35*dt));for(const i of[3,4,5])SV[i]=damp(SV[i],s[i],.35,dt);
  const cold=SV[5]>.5,pr=W[1];U.uGT.value.copy(SV[0]);U.uLA.value.copy(SV[1]);U.uLB.value.copy(SV[2]);U.uBare.value=SV[3];U.uFl.value=SV[4];U.uCloud.value=W[0];U.uMist.value=W[2];U.uWind.value=W[3];U.uAmp.value=W[4];U.uRain.value=cold?0:pr;
  U.uWet.value=damp(U.uWet.value,!cold&&pr>.12?1:0,pr>.12?.35:.05,dt);U.uSnow.value=damp(U.uSnow.value,cold?(pr>.12?1:.42):0,cold?.12:.3,dt);U.uFog.value=.0011+W[2]*W[2]*.017+pr*.0022;scene.fog.density=U.uFog.value;
  U.uBow.value=damp(U.uBow.value,U.uWet.value>.25&&pr<.3&&W[0]<.6?1:0,.4,dt);
- U.uFlash.value*=exp(-dt*4.5);if(W[1]>.8&&!cold&&(bolt-=dt)<0){bolt=6+Math.random()*9;if(!still)U.uFlash.value=1;thunder=.6+Math.random()*2}if(thunder>0&&(thunder-=dt)<=0)puff(75,3.2,1.1)};
+ lightning(dt)};
 let disc=1;const g0=C('#fff'),setSky=()=>{let i=0;while(i<DAY.length-2&&DAY[i+1][0]<=hour)i++;const a=DAY[i],b=DAY[i+1],t=(hour-a[0])/(b[0]-a[0]),hz=U.uHor.value,ze=U.uZen.value,cl=W[0];
  ze.lerpColors(a[1],b[1],t);hz.lerpColors(a[2],b[2],t);U.uSun.value.lerpColors(a[3],b[3],t);U.uNight.value=mix(a[5],b[5],t);const sk=LV&&LV.sky;if(sk){ze.set(sk.ze);hz.set(sk.hz);U.uSun.value.set(sk.su);U.uNight.value=sk.nt}
- const lu=hz.r*.3+hz.g*.55+hz.b*.15;hz.lerp(g0.setRGB(lu*.8,lu*.86,lu*.93),cl*.85).multiplyScalar((1-.38*cl)*(1-.42*ss(.8,1,cl)));ze.lerp(g0.setRGB(lu*.42,lu*.48,lu*.57),cl*.9).multiplyScalar(1-.45*ss(.8,1,cl));
+ const lu=hz.r*.3+hz.g*.55+hz.b*.15;hz.lerp(g0.setRGB(lu*.8,lu*.86,lu*.93),cl*.85).multiplyScalar((1-.38*cl)*(1-.42*ss(.8,1,cl)));ze.lerp(g0.setRGB(lu*.42,lu*.48,lu*.57),cl*.9).multiplyScalar(1-.45*ss(.8,1,cl));{const st=ss(.8,1,W[1])*(1-SV[5]);hz.multiplyScalar(1-.34*st);ze.multiplyScalar(1-.45*st);hz.lerp(g0.setRGB(hz.r*.86,hz.g*1.03,hz.b*1.02),st)}
  const day=hour>6&&hour<19.3, an=day?(hour-6)/13.3*PI:((hour+24-19.3)%24)/10.7*PI;
  const w=ss(16.7,18.2,hour);U.uDir.value.set(day?mix(.5,-.1,w):.45,sin(an)*.95+.03,day?mix(max(.6,cos(an)*.9),-.85,w):-.75).normalize();
  const edge=day?ss(6,6.6,hour)*ss(19.3,18.7,hour):hour>12?ss(19.3,20.1,hour):ss(6,5.2,hour);disc=ss(0,.35,edge);sun.color.copy(U.uSun.value);sun.intensity=mix(a[4],b[4],t)*edge*(1-.86*cl)*(sk?sk.si:1);U.uSun.value.multiplyScalar(1-.86*cl);
- fill.color.copy(hz).lerp(C('#fff1dc'),.45*(1-U.uNight.value)*(1-cl));fill.intensity=.85*(1+U.uNight.value*.3)*(1+.55*cl)+U.uFlash.value*2;rim.color.copy(sun.color);rim.intensity=(1.1-.4*U.uNight.value)*(1-.7*cl);U.uDisc.value=disc*(1-cl)*(1-W[2]*.8);R.toneMappingExposure=(sk?sk.ex:mix(a[6],b[6],t))*(1+.18*cl);scene.fog.color.copy(hz);
+ fill.color.copy(hz).lerp(C('#fff1dc'),.45*(1-U.uNight.value)*(1-cl));fill.intensity=.85*(1+U.uNight.value*.3)*(1+.55*cl)+U.uFlash.value*1.1;rim.color.copy(sun.color);rim.intensity=(1.1-.4*U.uNight.value)*(1-.7*cl);U.uDisc.value=disc*(1-cl)*(1-W[2]*.8);R.toneMappingExposure=(sk?sk.ex:mix(a[6],b[6],t))*(1+.18*cl);scene.fog.color.copy(hz);
  if(abs(hour-envHour)>(hour>9&&hour<16?.5:.2)||abs(cl-envC)>.12){envHour=hour;envC=cl;cuN=2;clFast=2}};
 /* rain is streaks, everything else that drifts is points; both live in a box that wraps round the eye */
 const BX=V(18,11,18),skyOff=V(),PU={uO:{value:V()},uV:{value:V()},uA:{value:0},uC:{value:C('#fff')},uC2:{value:C('#fff')},uK:{value:0},uH:{value:600},uT:U.uT},wrapV='uniform vec3 uO,uV;uniform float uT,uK,uH;const vec3 B=vec3(18.,11.,18.);';

@@ -17,7 +17,9 @@ dropS.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:dro
    if(p.y<uE.y-10.)born=true;}
   if(born){p=vec4(uE.x+(r.x-.5)*${RB}.,uE.y+(uAll>.5?-6.+15.*r.y:7.5+2.5*r.y),uE.z+(r.z-.5)*${RB}.,1.);}
   gl_FragColor=p;}`})));
-const dropV={...U,tS:{value:null},tG:{value:gmT},uV:{value:V()},uA:{value:0},uPx:{value:.001},uLp:{value:V()},uLd:{value:V(1,0,0)},uLk:{value:0},uNt:{value:0}};
+/* when rain is drawn on its own, after the motion blur, it checks the picture's depths itself */
+const zT={value:null},zOn={value:0},ZTEST='if(uZo>.5&&texelFetch(tZ,ivec2(gl_FragCoord.xy),0).r<gl_FragCoord.z)discard;',ZDEF='uniform sampler2D tZ;uniform float uZo;';
+const dropV={...U,tZ:zT,uZo:zOn,tS:{value:null},tG:{value:gmT},uV:{value:V()},uA:{value:0},uPx:{value:.001},uLp:{value:V()},uLd:{value:V(1,0,0)},uLk:{value:0},uNt:{value:0}};
 const dropsO=(()=>{const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-1,0,0,1,0,0,-1,1,0,1,1,0],3));g.setIndex([0,1,2,1,3,2]);g.instanceCount=NR;
  const o=new T.Mesh(g,new T.ShaderMaterial({uniforms:dropV,transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:`uniform sampler2D tS,tG;uniform vec3 uV,uLp,uLd;uniform float uA,uPx,uLk;varying vec2 q;varying float a,sp,t,lk;
   void main(){ivec2 id=ivec2(gl_InstanceID%${RQ},gl_InstanceID/${RQ});vec4 p=texelFetch(tS,id,0);vec3 to=p.xyz-cameraPosition;float D=length(to);to/=D;q=position.xy;sp=p.w<0.?1.:0.;t=1.+p.w;vec3 w;
@@ -25,17 +27,17 @@ const dropsO=(()=>{const g=new T.InstancedBufferGeometry();g.setAttribute('posit
    if(sp<.5){vec3 s=uV*.021;vec3 sd=normalize(cross(to,s));w=p.xyz-s*position.y+sd*position.x*max(.0011,D*uPx*.7);a=uA*smoothstep(15.,8.,D)*smoothstep(.9,2.6,D)*min(1.,.0032/(D*uPx*.7)+.35);}
    else{float r=.022+.055*t;vec3 rt=normalize(cross(to,vec3(0.,1.,0.)));bool sea=texture2D(tG,p.xz/${(GN*GC).toFixed(1)}).y>.5;w=p.xyz+rt*position.x*r+vec3(0.,1.,0.)*(position.y*r*1.25-.004);a=sea?0.:uA*1.25*(1.-t)*smoothstep(11.,6.,D);}
    gl_Position=a<.004?vec4(2.,2.,2.,0.):projectionMatrix*viewMatrix*vec4(w,1.);}`,
-  fragmentShader:`uniform vec3 uHor,uSun;uniform float uFlash,uNight;varying vec2 q;varying float a,sp,t,lk;
-  void main(){float k;if(sp<.5)k=(1.-q.x*q.x)*smoothstep(0.,.25,q.y)*smoothstep(1.,.5,q.y);
+  fragmentShader:ZDEF+`uniform vec3 uHor,uSun;uniform float uFlash,uNight;varying vec2 q;varying float a,sp,t,lk;
+  void main(){${ZTEST}float k;if(sp<.5)k=(1.-q.x*q.x)*smoothstep(0.,.25,q.y)*smoothstep(1.,.5,q.y);
    else{/* a tiny crown: a few beads flying outwards from a low ring */float x=q.x,y=q.y,ar=t*1.15;k=smoothstep(.16,.02,abs(length(vec2(x,y*2.6))-ar*.8))*.55*step(.0,y);for(int i=0;i<5;i++){float f=(float(i)-2.)*.5;vec2 c=vec2(f*ar*.9,(1.-f*f*.5)*(1.6*t-1.75*t*t)*1.5+.04);k+=smoothstep(.13,.03,length((vec2(x,y)-c)*vec2(1.,1.25)));}k=min(k,1.);}
    vec3 c=uHor*1.25+.1+uFlash*vec3(1.6,1.75,2.2)+lk*vec3(2.6,2.3,1.7);gl_FragColor=vec4(c,k*min(1.,a*(1.+lk*2.+uFlash)));
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
   }`}));o.frustumCulled=false;o.renderOrder=5;o.visible=false;scene.add(o);return o})();
 /* beyond the drops, sheets of rain hang in the air and sweep past with the gusts */
-const veilU={...U,uK:{value:0},uF:{value:0},uSl:{value:0},uG:{value:0}},veil=(()=>{const g=fuse([13,21,36].map((r,i)=>{const m=new T.Mesh(new T.CylinderGeometry(r,r,r*1.5,40,1,true),new T.MeshBasicMaterial({color:new T.Color(i/2,0,0)}));m.position.y=r*.22;return m}),1);
+const veilU={...U,tZ:zT,uZo:zOn,uK:{value:0},uF:{value:0},uSl:{value:0},uG:{value:0}},veil=(()=>{const g=fuse([13,21,36].map((r,i)=>{const m=new T.Mesh(new T.CylinderGeometry(r,r,r*1.5,40,1,true),new T.MeshBasicMaterial({color:new T.Color(i/2,0,0)}));m.position.y=r*.22;return m}),1);
  const o=new T.Mesh(g,new T.ShaderMaterial({uniforms:veilU,transparent:true,depthWrite:false,side:T.BackSide,vertexShader:'attribute vec3 color;varying vec3 p;varying float n;void main(){p=position;n=color.r;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:NZ+`uniform float uK,uF,uSl,uG;varying vec3 p;varying float n;void main(){float r=length(p.xz),an=atan(p.z,p.x),y=p.y,s=0.;vec2 dr=vec2(-sin(an),cos(an));float sl=dot(dr,vec2(-1.,.32))*uSl;float x=an*r+y*sl;
+  fragmentShader:NZ+ZDEF+`uniform float uK,uF,uSl,uG;varying vec3 p;varying float n;void main(){${ZTEST}float r=n<.3?13.:n<.7?21.:36.,an=atan(p.z,p.x),y=p.y,s=0.;vec2 dr=vec2(-sin(an),cos(an));float sl=dot(dr,vec2(-1.,.32))*uSl;float x=an*r+y*sl;
    float d=n<.3?26.:n<.7?19.:13.;vec2 c=vec2(x*d,(y+uF*(1.+n*.12))*(.62-.2*n)+h2(vec2(floor(x*d),n*7.+3.))*40.);vec2 i=floor(c),f=fract(c);float h=h2(i+n*31.);float l=.18+.3*fract(h*7.);s=step(.42,h)*smoothstep(.5,.1,abs(f.x-.5))*smoothstep(0.,.2,f.y)*smoothstep(l+.25,l,f.y);
    float g=smoothstep(.3,.75,vn(vec2(an*3.+uG*.55+n*4.,uG*.35+y*.03)));float a=uK*(s*(.2+.3*g)+g*.075*(1.+n))*smoothstep(-r*.52,-r*.3,y)*smoothstep(r*.95,r*.55,y);
    gl_FragColor=vec4(uHor*1.15+.05+uFlash*vec3(.7,.8,1.),a);

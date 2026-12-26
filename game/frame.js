@@ -30,7 +30,7 @@ let fNo=0,tagT=0;const frame=(dt,rdt=dt,dry)=>{
  cam.up.set(0,1,0);if(!still&&(view=='rider'||view=='chase'||view=='drive'))cam.up.set(0,1,0).applyAxisAngle(tmp.set(cos(hc),0,sin(hc)),view=='rider'?(S.ln+S.roll)*.85:lively?S.cr*.42:0);const fv=34+(view=='rider'?28:0)+(still?0:ss(8,32,S.v)*(lively?14:7)-(lively?S.kick*4:0));if(abs(cam.fov-fv-(view=='drive'?10:0))>.02){cam.fov=damp(cam.fov,fv+(view=='drive'?10:0),view=='rider'?20:3,rdt);cam.updateProjectionMatrix()}
  cam.position.copy(eye);cam.lookAt(look);cam.updateMatrixWorld();
  U.uCam.value.copy(eye);sea.position.set(eye.x,0,eye.z);sky.position.copy(eye);
- sun.target.position.set(world.position.x,y+.8,world.position.z);sun.position.copy(sun.target.position).addScaledVector(U.uDir.value,25);const sh=S.alt>2?3.4:3.4;
+ sun.target.position.set(world.position.x,y+.8,world.position.z);sun.position.copy(sun.target.position).addScaledVector(U.uDir.value,25);flashSun();
  rim.target.position.copy(look);rim.position.copy(look).sub(tmp.copy(off).setY(0)).add(tm2.set(0,3.2,0));fill.target.position.copy(look);fill.position.copy(eye).add(tmp.set(0,2.5,0));
  nrg=damp(nrg,S.air&&!S.hop?1:clamp(S.v/15,.2,.9),.8,rdt||dt||.016);mixMus();
  if(ac){windG.gain.value=on&&!paused?min(.22,S.v*S.v*.0007+.004):0;hiss.gain.value=on&&!paused?(S.wet?.2:.1)*(1+W[4]*.5)+.07*sin(S.t*.7):0;rainG.gain.value=on&&!paused?U.uRain.value*U.uRain.value*.3*(1+.35*squall):0;windG.gain.value+=on&&!paused?W[3]*W[3]*.12*(1+.4*sin(S.t*.9)):0}

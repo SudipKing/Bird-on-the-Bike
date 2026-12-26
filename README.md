@@ -30,6 +30,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `particles.js` | Spray, splashes, dust, feathers and fish |
 | `smoke.js` | Smoke and dust in 3D that catches the light |
 | `rain.js` | Rain simulated on the graphics chip, squalls and rain sheets |
+| `lightning.js` | Branching lightning, flashes and thunder |
 | `sunbeams.js` | Sunlight you can see in the air |
 | `solid.js` | What is solid, crashes, sheep, flock and tricks |
 | `levels.js` | The five courses and their obstacles |
@@ -148,6 +149,10 @@ The sea is see-through. Just before it is drawn, the picture so far is copied to
 ## Rain and storms
 
 Rain is simulated on the graphics chip. Up to 25,600 drops each have a place in a small picture that a shader moves every frame: gusts push them, and they check the ground, the sea and the bird. A drop that lands becomes a small crown of water where it struck. Sheets of rain sweep past further out, squalls swell and fade, torn leaves fly by, the headlamp lights the drops in front of it, and beads run down the lens.
+
+## Lightning
+
+Bolts are fractals: the line from cloud to ground is broken in half again and again, and forks split off and break up the same way. A dim leader comes down first, then the channel lights two or three times. For that moment the flash is the sun, with its own hard shadows, and it lights the clouds from inside. Bolts prefer tall things such as the lighthouse, mills and trees, and thunder arrives late by the real distance. **Controls > Lightning > Soft glow** replaces the flashes with a slow, dim glow, and it is always soft when the system asks for reduced motion.
 
 ## Scans
 
