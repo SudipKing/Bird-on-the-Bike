@@ -52,7 +52,7 @@ const H=(x,d)=>{const h=HL.length&&hole(x),y=LV&&!LV.coast&&abs(d)>=3.4?LV.land(
 /* the sea floor: a sandy shelf with bars and hollows that drops away to deep water. u is the distance out from the road */
 const bed=(x,u)=>{const a=noise(x*.021+60,u*.034+9),b=noise(x*.09+13,u*.12+70),deep=ss(26+a*16,92,u);return min(mix(-1.1,-8,deep*(.5+.5*deep))+(a-.42)*2.1*(1-deep)+(b-.5)*.55,.75)};
 /* 1 where the coast falls away as a cliff, 0 where a slope leads down to the beach */
-const sheerC=x=>ss(.36,.52,noise(x*.0115+31,7));
+const sheerC=x=>ss(.36,.52,noise(x*.0115+31,7))*ss(46,86,abs(((x-200)%480+720)%480-240));
 const H0=(x,d)=>{const r=hy(x);if(abs(d)<3.4)return r-.07;const n=noise(x*.05,d*.05+40),m=noise(x*.23,d*.23);
  if(d<0){const cf=LV?0:sheerC(x),t=ss(5+n*4,mix(18+n*7,10.5+n*5,cf),-d);return mix(r+(m-.5)*.5*ss(3.4,6,-d)-.07,bed(x,-d),t)+(m-.35)*7*t*(1-t)}
  return r-.07+ss(3.4,9,d)*(m-.4)*.7+Math.pow(max(0,d-9),1.2)*.2*(.35+n*1.1)};
@@ -92,7 +92,7 @@ for(let i=0;i<NCH;i++){const g=new T.Group();scene.add(g);const geo=new T.Buffer
  chunks.push({g,geo,id:null,sol:[],flk:[],road:strip(roadM),el:strip(lineM),er:strip(lineM),dash:inst(new T.BoxGeometry(1.7,.004,.11),lineM,20,g),grass:inst(tuft,grassM,4600,g),flower:inst(flowerG,flowerM,170,g),bush:inst(blob,leafM,26,g),crown:inst(blob,leafM,24,g),trunk:inst(trunkG,woodM,8,g),post:inst(postG,postM,10,g,1),refl:inst(reflG,reflM,10,g),dtr:inst(branchG,rockM,20,g),dcr:inst(blob,decM,40,g),cyp:inst(blob,leafM,8,g),rock:inst(rockG,rockM,60,g),wall:inst(stoneG,rockM,300,g),house:inst(houseG,rockM,7,g),win:inst(winG,winM,7,g),sheep:inst(sheepG,rockM,8,g),pole:inst(poleG,rockM,2,g),wire:(()=>{const b=new T.BufferGeometry();b.setAttribute('position',new T.BufferAttribute(new Float32Array(2*3*12*2*3),3));const o=new T.LineSegments(b,wireM);o.frustumCulled=false;g.add(o);return o})()})}
 const E3=new T.Euler(),S3=V(),P3=V();
 const put=(o,i,x,y,z,sx,sy=sx,sz=sx,ry=0,rz=0)=>{m4.compose(P3.set(x,y,z),q.setFromEuler(E3.set(0,ry,rz)),S3.set(sx,sy,sz));o.setMatrixAt(i,m4)};
-function*build(c,id){c.id=id;c.sol=[];c.flk=[];const x0=id*LEN,sol=(k,x,z,r,y0,y1,o)=>c.sol.push({k,x,z,r,y0,y1,...o});c.g.position.x=x0;const p=c.geo.attributes.position,k=c.geo.attributes.color;let i=0;
+function*build(c,id){c.id=id;c.sol=[];c.flk=[];c.pr=[];c.fl=[];c.lit=[];c.jt=null;c.ppl=[];propD=1;const x0=id*LEN,sol=(k,x,z,r,y0,y1,o)=>c.sol.push({k,x,z,r,y0,y1,...o});c.g.position.x=x0;const p=c.geo.attributes.position,k=c.geo.attributes.color;let i=0;
  for(let a=0;a<=NX;a++){const x=x0+a*LEN/NX;for(const d of DD){const y=H(x,d);p.setXYZ(i,a*LEN/NX,y,zc(x)+d);const n=noise(x*.12,d*.2+9),sl=abs(H(x,d+.6)-H(x,d-.6));
    if(LV&&!LV.coast){if(abs(d)<4&&!hole(x))col.set(LV.shoulder);else LV.tint(x,d,y,sl,n)}else if(abs(d)<4)col.set('#c9b48b');else{col.set('#74883f').lerp(FL[2],n*.1);if(d>20)col.lerp(C('#5f7d44'),.55*n);if(d<0){col.lerp(C(n>.5?'#c79a70':'#a97e60'),ss(.35,1,sl));if(y<2.2)col.lerp(C('#e6cf9d'),ss(2.2,.8,y));if(y<-.4)col.lerp(C('#4f6b3e'),ss(.55,.75,noise(x*.11+40,d*.13+20))*.75*ss(-.4,-1.2,y))}}
    k.setXYZ(i++,col.r,col.g,col.b)}
@@ -104,7 +104,7 @@ function*build(c,id){c.id=id;c.sol=[];c.flk=[];const x0=id*LEN,sol=(k,x,z,r,y0,y
  yield;
  const r=(j,s)=>rnd(id*13.7+j*1.31,s);c.grass.visible=!LV||!!LV.coast;
  if(LV&&!LV.coast){if(LV.lines)for(let j=0,k=0;j<20;j++){const X=j*4+2,x=x0+X;if(nearHole(x)){c.dash.count=k;continue}put(c.dash,k++,X,hy(x)+.006,zc(x),1,1,1,-Math.atan(dz(x)),Math.atan(dh(x)));c.dash.count=k}
-  yield*LV.dress(c,x0,r,sol,setter(c,x0),id);sow(c,x0,sol);for(const o of poolsOf(c)){o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true}return}
+  settle2(c,id);yield*LV.dress(c,x0,r,sol,setter(c,x0),id);sow(c,x0,sol);for(const o of poolsOf(c)){o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true}return}
  for(let j=0;j<20;j++){const X=j*4+2,x=x0+X;put(c.dash,j,X,hy(x)+.006,zc(x),1,1,1,-Math.atan(dz(x)),Math.atan(dh(x)))}
  for(let j=0;j<4600;j++){if(j%900==899)yield;const X=r(j,1)*LEN,L=r(j,2)<.4,d=L?-3.1-r(j,3)*5.5:3-.1+Math.pow(r(j,3),2.3)*20,x=x0+X;const s=.15+(.1+.34*r(j,4)*r(j,7))*ss(2.8,5,abs(d));put(c.grass,j,X,H(x,d)-.02,zc(x)+d,s*1.2,s,s*1.2,r(j,5)*6);c.grass.setColorAt(j,col.copy(GR[floor(r(j,6)*4)]))}
  for(let j=0;j<170;j++){const X=(r(j%14,11)*LEN+r(j,12)*7)%LEN,d=(j%3?1:-1)*(3.3+r(j,13)*(j%3?7:3)),x=x0+X;put(c.flower,j,X,H(x,d)-.04,zc(x)+d,1+r(j,14)*.6);c.flower.setColorAt(j,FL[j%14%4])}
@@ -122,7 +122,7 @@ function*build(c,id){c.id=id;c.sol=[];c.flk=[];const x0=id*LEN,sol=(k,x,z,r,y0,y
  c.sheep.count=farm?8:0;for(let j=0;j<8;j++){const X=20+r(j,91)*40,d=15+r(j,92)*14,x=x0+X;if(j<c.sheep.count)c.flk.push({x,z:zc(x)+d,vx:0,vz:0,a:r(j,94)*6,s:.9+.3*r(j,93),t:r(j,95)*9,w:0});put(c.sheep,j,X,G(x,d)-.02,zc(x)+d,.9+.3*r(j,93),.9+.3*r(j,93),.9,r(j,94)*6)}
  const pt=k=>{const x=x0+k*40+4;return[k*40+4,H(x,14.6)-.4,zc(x)+14.6]};for(let j=0;j<2;j++){const a=pt(j);sol('pole',x0+a[0],a[2],.16,a[1]-1,a[1]+7.6);put(c.pole,j,a[0],a[1],a[2],1,1,1,-Math.atan(dz(x0+a[0])))}
  {const p=c.wire.geometry.attributes.position;let n=0;for(let j=0;j<2;j++){const a=pt(j),b=pt(j+1);for(const w of[-.8,0,.8])for(let i=0;i<12;i++)for(const e of[0,1]){const t=(i+e)/12;p.setXYZ(n++,mix(a[0],b[0],t),mix(a[1],b[1],t)+7.17-4*t*(1-t)*1.1,mix(a[2],b[2],t)+w)}}p.needsUpdate=true}
- extras(c,id,sol);plantUp(c,id,sol);
+ extras(c,id,sol);plantUp(c,id,sol);dressUp(c,id,sol);settle2(c,id);
  for(const o of['dash','grass','flower','bush','crown','trunk','post','refl','dtr','dcr','cyp','rock','wall','house','win','sheep','pole']){c[o].instanceMatrix.needsUpdate=true;if(c[o].instanceColor)c[o].instanceColor.needsUpdate=true}}
 /* a carpet of short grass that travels with the bike: cells wrap round, and only the ones that move are planted again */
 const CN=112,CS=.215,turf=(()=>{const g=new T.InstancedBufferGeometry(),p=[],c=[],n=[];for(let i=0;i<7;i++){const a=i*2.51,k0=.03+.06*rnd(i,9),x=cos(a)*k0,z=sin(a)*k0,h=.55+.45*rnd(i,4),b=.0075,l=.2+.2*rnd(i,6);p.push(x-b*sin(a),0,z+b*cos(a),x+b*sin(a),0,z-b*cos(a),x+cos(a)*l*.6,h,z+sin(a)*l*.6);c.push(.5,.5,.5,.5,.5,.5,1.12,1.12,1);for(let k=0;k<3;k++)n.push(0,1,0)}

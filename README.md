@@ -19,6 +19,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `sights.js` | Windmills, balloons, islands, boats and small life |
 | `lands.js` | Ground, sky and scenery of each level |
 | `foliage.js` | Trees, long grass and hanging ivy |
+| `village.js` | Lamps, flags, signs, harbours, island cottages and people |
 | `scans.js` | Loads the photoscanned rocks, plants and ground |
 | `bicycle.js` | The town bike |
 | `bikes.js` | The other bikes |
@@ -159,6 +160,10 @@ Bolts are fractals: the line from cloud to ground is broken in half again and ag
 ## Cliffs, trees and ivy
 
 The rock is shaped with signed distance fields: blocks are blended, hollowed and worn into beds and cracks as plain numbers, and only then turned into a mesh. It makes the buttresses under the road, the arches and stacks out at sea, and all six islands, which step up from a sandy shelf in terraces of cliff. You can land on any of it. Trees grow limb by limb, with leaves at the tips that thin out in autumn. Long grass bends in the wind, and ivy hangs from the ledges, the garden walls and the houses. Everything is drawn as instances, in full near the bike and as a light copy further off.
+
+## Villages and people
+
+Every sixth stretch of coast is a village with a name on its sign: bunting over the road, parasols, market stalls, washing on the line, and a harbour with a jetty you can ride on. Street lamps come on at dusk and light the road and the rider. Flags stream with the wind and droop when it falls. The islands have cottages, jetties, lamps and flags of their own. People stroll, sit, fish, sell fruit and cycle past; they stop and wave when you come near, step out of the way, and line the road at the finish of each level. All of them share one body, posed on the graphics chip.
 
 ## Scans
 

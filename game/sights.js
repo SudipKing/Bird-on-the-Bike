@@ -17,7 +17,7 @@ const extras=(c,id,sol)=>{const x0=id*LEN,r=(j,s)=>rnd(id*7.3+j*1.7,s);const md=
  c.sign.count=md(5)==2?1:0;if(c.sign.count){const x=x0+20,d=-3.7,y=G(x,d);sol('sign',x,zc(x)+d,.07,y-1,y+2.3);put(c.sign,0,20,y,zc(x)+d,1,1,1,-Math.atan(dz(x))+PI/2)}
  const cn=[0,0,0,0,0],crag=(k,X,d,y,sx,sy,sz,ry)=>{const o=c['crag'+k];if(cn[k]>=o.instanceMatrix.count)return;const x=x0+X,z=zc(x)+d;put(o,cn[k]++,X,y,z,sx,sy,sz,ry);sol('crag',x,z,10*sx,y-3*sy,y+11*sy,{y,ca:cos(ry),sa:sin(ry),sx,sy,sz,hg:crags[k].hg,hgi:k})};
  for(let j=0;j<9;j++){const X=(j+r(j,101)*.7)*8.9,x=x0+X,cf=sheerC(x);if(cf<.4||nearHole(x))continue;let d=-6;const top=hy(x);while(d>-24&&G(x,d)>top*.52)d-=.7;const k=[0,1,4,1,0,2,1,4,0][(j+id*2+90)%9],s=.8+.35*r(j,102);crag(k,X,d-1.2-(k==4?2:0),-1.1,s*1.05,k==4?s:min(1.25,(top-.9)/(k==1?8.4:8.3)*(.8+.2*r(j,103))),s,-Math.atan(dz(x))+(r(j,104)-.5)*.35)}
- for(let j=0;j<3;j++){if(r(j,111)<.45)continue;const X=(j+r(j,112))*26,x=x0+X,d=-(36+r(j,113)*40),k=r(j,114)<.3?2:r(j,114)<.75?3:4,s=.7+.7*r(j,115);crag(k,X,d,G(x,d)+.8*s,s,s*(.9+.5*r(j,116)),s,r(j,117)*6.28)}
+ for(let j=0;j<3;j++){const X=(j+r(j,112))*26;if(r(j,111)<.45||((id%6)+6)%6==2&&X>38)continue;const x=x0+X,d=-(36+r(j,113)*40),k=r(j,114)<.3?2:r(j,114)<.75?3:4,s=.7+.7*r(j,115);crag(k,X,d,G(x,d)+.8*s,s,s*(.9+.5*r(j,116)),s,r(j,117)*6.28)}
  for(let k=0;k<5;k++){c['crag'+k].count=cn[k];c['crag'+k].instanceMatrix.needsUpdate=true}
  for(const n of['mill','bale','bench','sign'])c[n].instanceMatrix.needsUpdate=true};
 /* hot air balloons drift along the coast and glow when the burner fires */

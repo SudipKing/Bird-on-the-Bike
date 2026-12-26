@@ -41,4 +41,4 @@ const isleOf=(s,i,vox)=>{const a=s,b=s*.6,H=s*.36,lh=i==2,k0=clamp(s/60,.75,1.6)
   if(lh)d=smin(d,smax(hypot(x,z)-13,y-H*1.0,1.5),2);
   const flat=lh?ss(15,9,hypot(x,z)):0;if(abs(d)<5*k0)d+=erode(x+ox,y,z+ox,k0)*(1-.94*flat);
   const sand=y+1.1+max(e,-3)*.2+(n3(x*.12+ox,3,z*.12)-.5)*1.3;return smin(d,sand,.8)},[-a*1.1-24,-6.5,-b*1.12-22],[a*1.1+24,H*1.25+3,b*1.12+22],vox);
- rockTint(o.g,(x,y,z,n)=>{const m=n3(x*.06+ox,y*.1,z*.06),q1=n3(x*.3+ox,y*.3,z*.3);if(y<1.2&&n>.6)col.set('#e6cf9d').lerp(C('#4f6b3e'),y<-1?ss(.5,.75,m)*.6:0);else col.set('#77884a').lerp(C('#5c7142'),m).lerp(C('#a08c74').lerp(C('#6f6056'),q1),ss(.82,.55,n));if(y>-.4&&y<1.4&&n<.7)col.multiplyScalar(.55)});return o};
+ rockTint(o.g,(x,y,z,n)=>{const m=n3(x*.06+ox,y*.1,z*.06),q1=n3(x*.3+ox,y*.3,z*.3);if(y<1.2&&n>.6)col.set('#e6cf9d').lerp(C('#4f6b3e'),y<-1?ss(.5,.75,m)*.6:0);else col.set('#77884a').lerp(C('#5c7142'),m).lerp(C('#a08c74').lerp(C('#6f6056'),q1),ss(.82,.55,n));if(y>-.4&&y<1.4&&n<.7)col.multiplyScalar(.55);if(y<-1.6)col.multiplyScalar(.04+.96*ss(-5.4,-1.6,y))});return o};
