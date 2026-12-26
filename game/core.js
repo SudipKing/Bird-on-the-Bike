@@ -13,7 +13,7 @@ const DS={side:T.DoubleSide}, UP=V(0,1,0), Zv=V(0,0,1);
 const tmp=V(),tm2=V(),q=new T.Quaternion(),m4=new T.Matrix4();
 
 R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
-const scene=new T.Scene(), cam=new T.PerspectiveCamera(34,1,.05,6000);
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(34,1,.05,16000);
 scene.fog=new T.FogExp2('#fff',.0011);
 const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const tube=(pts,r,mat,p,n=24)=>add(p,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a=>V(...a))),n,r,10),mat);

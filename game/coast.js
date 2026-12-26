@@ -55,7 +55,7 @@ const bed=(x,u)=>{const a=noise(x*.021+60,u*.034+9),b=noise(x*.09+13,u*.12+70),d
 const sheerC=x=>ss(.36,.52,noise(x*.0115+31,7))*ss(46,86,abs(((x-200)%480+720)%480-240));
 const H0=(x,d)=>{const r=hy(x);if(abs(d)<3.4)return r-.07;const n=noise(x*.05,d*.05+40),m=noise(x*.23,d*.23);
  if(d<0){const cf=LV?0:sheerC(x),t=ss(5+n*4,mix(18+n*7,10.5+n*5,cf),-d);return mix(r+(m-.5)*.5*ss(3.4,6,-d)-.07,bed(x,-d),t)+(m-.35)*7*t*(1-t)}
- return r-.07+ss(3.4,9,d)*(m-.4)*.7+Math.pow(max(0,d-9),1.2)*.2*(.35+n*1.1)};
+ return mix(r-.07+ss(3.4,9,d)*(m-.4)*.7+Math.pow(max(0,d-9),1.2)*.2*(.35+n*1.1),rangeH(x,d),ss(15,60,d))};
 const DD=[-90,-55,-40,-33,-28,-25,-22.5,-20,-18,-16,-14,-12,-10.5,-9,-7.8,-6.6,-5.5,-4.4,-3.4,-2.6,2.6,3.4,4.3,5.4,6.8,8.4,10.5,13,16,20,25,31,39,50,65,90,130], LEN=80, NX=40, NCH=13;
 const mesh=(X,Z)=>{const u=X/2,a=floor(u),f=u-a,x0=a*2,x1=x0+2,d=Z-mix(zc(x0),zc(x1),f);if(d<=DD[0])return LV&&!LV.coast?-3.6:-8;let b=0;while(b<DD.length-2&&DD[b+1]<d)b++;const v=min(1,(d-DD[b])/(DD[b+1]-DD[b])),p=H(x0,DD[b+1]),q=H(x1,DD[b]);if(f+v<=1){const o=H(x0,DD[b]);return o+f*(q-o)+v*(p-o)}const o=H(x1,DD[b+1]);return o+(1-f)*(p-o)+(1-v)*(q-o)};
 const G=(x,d)=>mesh(x,zc(x)+d), terra=(X,Z)=>{const l=abs(Z-zc(X));if(HL.length){const h=hole(X);if(h&&X>h[0]+.12&&X<h[1]-.12&&Z-zc(X)<13)return hy(X)-30}return l<2.7?hy(X):mix(hy(X),mesh(X,Z),ss(2.7,3.2,l))};
