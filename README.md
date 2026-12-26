@@ -1,10 +1,10 @@
 # Bird on the Bike
 
-A pelican riding a bicycle along an endless coast road, in 3D, in one HTML file. Sprint until the wings open and it flies, or play five levels with a finish line.
+A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sprint until the wings open and it flies, or play five levels with a finish line.
 
 ## Run it
 
-Open `index.html` in a browser. It needs an internet connection, because three.js and the Overpass font load from a CDN.
+Open `index.html` in a browser. It needs an internet connection, because three.js and the Overpass font load from a CDN. Keep the `scans/` folder next to it: without it the ride still works, with simpler drawn scenery.
 
 To serve it locally instead:
 
@@ -63,6 +63,13 @@ Drag to look around and scroll to zoom. Phones get a touch stick as well as the 
 ## Files
 
 - `index.html`: the current version, with all the code in it
-- `versions/`: the six earlier versions, `v1` to `v6`
+- `scans/`: the photoscanned rocks, plants and ground, one file each, loaded when a land needs them
+- `versions/`: the seven earlier versions, `v1` to `v7`
 - `HISTORY.md`: the record of the Claude Code session that built it
 - `.claude/launch.json`: local preview server settings
+
+## Scans
+
+The rocks, boulders, stumps, logs, ferns, flowers, shrubs, quiver trees, ground, cliffs, road, bark and saddle leather use photoscanned assets from [Poly Haven](https://polyhaven.com), which are public domain (CC0). They were cut down in detail and size for the browser. Tree leaves and fir branches are made from the scanned plants. The models are `rock_moss_set_01`, `rock_07`, `rock_09`, `moon_rock_04`, `namaqualand_boulder_04`, `tree_stump_01`, `dead_tree_trunk`, `quiver_tree_02`, `shrub_03`, `shrub_04`, `fern_02`, `weed_plant_02`, `flower_gazania`, and the surfaces listed in `scans/`.
+
+The birds and bikes are not scans. They are modelled and textured in code.
