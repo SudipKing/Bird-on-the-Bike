@@ -140,6 +140,10 @@ For every point of a quarter-size picture the shader walks from the eye into the
 
 From the depth of each pixel the shader finds its place in the world, and from last frame's camera where that place was on screen. The road and the scenery smear by that much. The rider travels with the camera, so bird and bike stay sharp while the spokes smear round the hub, and dolphins, birds, sheep, snowballs and meteors smear by their own movement. It is off on Low detail and when the system asks for reduced motion.
 
+## Clear water
+
+The sea is see-through. Just before it is drawn, the picture so far is copied together with its depths, and the water looks through itself: waves bend what lies below, and every metre the light crosses takes away red first, then green, so sand near the shore shines through and deep water turns blue. Ripples focus moving nets of sunlight on the sand. The coast has a sloping shelf with bars, hollows, weed and small fish.
+
 ## Scans
 
 The rocks, boulders, stumps, logs, ferns, flowers, shrubs, quiver trees, ground, cliffs, road, bark and saddle leather use photoscanned assets from [Poly Haven](https://polyhaven.com), which are public domain (CC0). They were cut down in detail and size for the browser. Tree leaves and fir branches are made from the scanned plants. The models are `rock_moss_set_01`, `rock_07`, `rock_09`, `moon_rock_04`, `namaqualand_boulder_04`, `tree_stump_01`, `dead_tree_trunk`, `quiver_tree_02`, `shrub_03`, `shrub_04`, `fern_02`, `weed_plant_02`, `flower_gazania`, and the surfaces listed in `scans/`.

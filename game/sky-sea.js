@@ -1,7 +1,7 @@
 /* sky-sea.js: sky, sun, sea and the shape of the road */
 /* ---------- sky, sun, sea ---------- */
 const U={uZen:{value:C('#fff')},uHor:{value:C('#fff')},uSun:{value:C('#fff')},uDir:{value:V(0,1,0)},uNight:{value:0},uT:{value:0},uDisc:{value:1},uI:{value:[...Array(6)].map(()=>new T.Vector4(0,0,1,1))},uCam:{value:V()},uAmp:{value:.6},uWind:{value:.25},uCloud:{value:0},uFog:{value:.0011},uMist:{value:0},uBow:{value:0},uFlash:{value:0},uBk:{value:V()},uRain:{value:0},uWet:{value:0},uSnow:{value:0},uBare:{value:0},uFl:{value:.7},uGA:{value:null},uGB:{value:null},uGC:{value:null},uGAn:{value:null},uGCn:{value:null},uRd:{value:null},uRdn:{value:null},uBa:{value:null},uGAm:{value:V(1,1,1)},uGBm:{value:V(1,1,1)},uGCm:{value:V(1,1,1)},uRdm:{value:V(1,1,1)},uBam:{value:V(1,1,1)},uGS:{value:0},uFk:{value:1},uGK:{value:0},uBS:{value:0},uGT:{value:V(1,1,1)},uLA:{value:C('#5f8a3a')},uLB:{value:C('#7b9a42')},
- uZ1:{value:V(26,.006,0)},uZ2:{value:V(9,.017,1)},uSM:{value:0},uSA:{value:C('#fff').setRGB(.03,.33,.34)},uSB:{value:C('#fff').setRGB(.006,.07,.12)},uLava:{value:0},uAur:{value:0},uRip:{value:null},uO:{value:new T.Vector2()},uR:{value:null},uRM:{value:new T.Matrix4()},uRY:{value:0},uRO:{value:0},uSr:{value:null},uSrM:{value:new T.Matrix4()},uSrY:{value:0},uSrO:{value:0},uSrN:{value:0},uWr:{value:null},uWrM:{value:new T.Matrix4()},uWrY:{value:0},uWrO:{value:0},uRh:{value:null},uRdh:{value:.02},uPo:{value:1},uGl:{value:1},uPa:{value:0},uClA:{value:null},uClB:{value:null},uClF:{value:0}};
+ uZ1:{value:V(26,.006,0)},uZ2:{value:V(9,.017,1)},uSM:{value:0},uSA:{value:C('#fff').setRGB(.03,.33,.34)},uSB:{value:C('#fff').setRGB(.006,.07,.12)},uLava:{value:0},uAur:{value:0},uRip:{value:null},uO:{value:new T.Vector2()},uR:{value:null},uRM:{value:new T.Matrix4()},uRY:{value:0},uRO:{value:0},uSr:{value:null},uSrM:{value:new T.Matrix4()},uSrY:{value:0},uSrO:{value:0},uSrN:{value:0},uWr:{value:null},uWrM:{value:new T.Matrix4()},uWrY:{value:0},uWrO:{value:0},uRh:{value:null},uRdh:{value:.02},uPo:{value:1},uGl:{value:1},uPa:{value:0},uSee:{value:0},tU:{value:null},tUd:{value:null},uClA:{value:null},uClB:{value:null},uClF:{value:0}};
 /* swell: the same five waves run here for the bike and in the shader for the sea */
 const RW=26,WV=[[.9,-.436,34,.3],[.35,.937,21,.2],[-.6,.8,12.5,.115],[.98,.199,7.1,.06],[-.2,-.98,4.3,.03]];
 const seaH=(x,z)=>{let h=0;const t=U.uT.value;for(const[a,b,l,m]of WV){const k=PI*2/l;h+=m*(2*Math.pow(max(1e-4,.5+.5*sin((a*x+b*z)*k-t*Math.sqrt(9.8*k))),1.7)-1)}return h*U.uAmp.value*(.3+.7*ss(16,60,zc(x)-z))};
@@ -46,7 +46,8 @@ const TILE=(()=>{/* tileable ripples: height plus slope, so the shader never has
 const WAVE='uniform float uAmp;\n'+PATH+'vec3 swell(vec2 p){vec3 o=vec3(0.);float k,f,s;'+WV.map(([a,b,l,m])=>{const k=PI*2/l;return`k=${k.toFixed(6)};f=dot(p,vec2(${a.toFixed(3)},${b.toFixed(3)}))*k-uT*${Math.sqrt(9.8*k).toFixed(6)};s=max(1e-4,.5+.5*sin(f));o+=${m.toFixed(3)}*vec3(2.*pow(s,1.7)-1.,vec2(${a.toFixed(3)},${b.toFixed(3)})*1.7*k*pow(s,.7)*cos(f));`}).join('\n')+'return o*uAmp*(.3+.7*smoothstep(16.,60.,zc(p.x)-p.y));}';
 const seaV=near=>({uniforms:U,defines:near?{NEAR:1}:{},
  vertexShader:'uniform float uT;uniform vec3 uCam;varying vec3 w;varying float hh;\n'+WAVE+'uniform sampler2D uRip;uniform vec2 uO;void main(){vec4 p=modelMatrix*vec4(position,1.);float D=length(p.xz-uCam.xz);hh=swell(p.xz).x;p.y+=hh*exp(-D*.006);\n#ifdef NEAR\nvec2 ru=(p.xz-uO)/'+RW.toFixed(1)+'+.5;p.y+=clamp(texture2D(uRip,ru).r,-.35,.35)*.8;\n#endif\nw=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
- fragmentShader:NZ+WAVE+`varying vec3 w;varying float hh;uniform vec4 uI[6];uniform sampler2D uW,uRip,uSr,uR;uniform vec2 uO;uniform mat4 uSrM,uRM;uniform float uRY,uSrY,uSrO,uSrN,uSM,uPa;uniform vec3 uSA,uSB;
+ fragmentShader:NZ+WAVE+`varying vec3 w;varying float hh;uniform vec4 uI[6];uniform sampler2D uW,uRip,uSr,uR;uniform vec2 uO;uniform mat4 uSrM,uRM;uniform float uRY,uSrY,uSrO,uSrN,uSM,uPa,uSee;uniform vec3 uSA,uSB;uniform sampler2D tU,tUd;uniform mat4 projectionMatrix;
+ float bedAt(vec2 q){return projectionMatrix[3][2]/(texture2D(tUd,q).r*2.-1.+projectionMatrix[2][2]);}
  vec3 sk(vec3 r){vec3 c=mix(uHor,uZen,pow(r.y,.42));return cloudy(c,r);}
  void main(){
  #ifndef NEAR
@@ -65,19 +66,31 @@ const seaV=near=>({uniforms:U,defines:near?{NEAR:1}:{},
  vec3 body=mix(uSB,uSA,sh);body=mix(body,vec3(.025,.068,.08),uCloud*.8);
  /* light coming through the raised backs of the waves */
  float lift=clamp(hh/(uAmp*.7+.05)*.5+.5,0.,1.);body+=vec3(.01,.16,.14)*lift*lift*(.35+.9*pow(max(dot(v,normalize(vec3(uDir.x,.0,uDir.z)+1e-3)),0.),3.))*(1.-.5*uCloud);
- vec3 rf=sk(r);
+ vec3 rf=sk(r);float dep=99.;vec3 low=vec3(0.),T3=vec3(0.);
+ /* what lies under the surface, bent by the waves, and dimmed by every metre of water its light has crossed: red goes first, then green */
+ if(uSee>.5){vec2 q=gl_FragCoord.xy/vec2(textureSize(tU,0));float zs=projectionMatrix[3][2]/(gl_FragCoord.z*2.-1.+projectionMatrix[2][2]),zb=bedAt(q),th=D*(zb/zs-1.);
+  vec2 q2=q+n.xz*vec2(-.9,.9)*min(th,2.5)*.055*projectionMatrix[1][1]/(1.+D*.12);float z2=bedAt(q2);if(z2>zs){q=q2;zb=z2;}
+  float len=max(D*(zb/zs-1.),0.);vec3 B=uCam+v*(D+len);dep=max(w.y-B.y,0.);float up=dep/max(uDir.y*.6+.4,.4);
+  low=texture2D(tU,q).rgb;
+  /* sunlight focused by the ripples into a moving net on the sand */
+  vec2 cp=B.xz+uDir.xz*dep*.5;vec2 w1=(texture2D(uW,cp*.05+uT*.006).yz-.5)*1.1;float c1=vn(cp*1.25+w1*2.+uT*vec2(.35,.2)),c2=vn(cp*1.7-w1*2.-uT*vec2(.25,.4)+7.),ca=pow(1.-abs(c1-c2),7.);
+  low*=1.+(ca*1.5-.38)*exp(-D*.018)*smoothstep(.05,.6,dep)*exp(-dep*.3)*(1.-uCloud)*(1.-uNight*.8)*smoothstep(.02,.3,uDir.y);
+  T3=exp(-vec3(.42,.105,.075)*(min(len,60.)+up*.8)*(1.+uCloud*.35));}
  /* the mirrored world, pulled into upright streaks by the waves the way real water does it */
  if(uSrO>.01){vec4 rp=uSrM*vec4(w.x,uSrY,w.z,1.);vec2 q0=rp.xy/rp.w+n.xz*vec2(.09,.16);vec4 t=vec4(0.);float st=.006+.03*length(sl);for(int i=0;i<4;i++){vec2 q=q0+vec2(0.,(float(i)-1.5)*st);vec2 b1=smoothstep(vec2(0.),vec2(.04),q)*smoothstep(vec2(1.),vec2(.96),q);t+=texture2D(uSr,q)*b1.x*b1.y;}
   if(t.a>.01){t/=4.;rf=rf*(1.-t.a*uSrO)+t.rgb*uSrO;}
   if(uSrN>.01){rp=uRM*vec4(w.x,uRY,w.z,1.);vec2 q=rp.xy/rp.w+n.xz*vec2(.09,.16);if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){t=texture2D(uR,q)*uSrN;rf=rf*(1.-t.a)+t.rgb;F=mix(F,clamp(F+.3,0.,.75),t.a);}}}
- vec3 c=mix(body*(L+.1)*(.75+.5*c0),rf,F);
+ if(uSee>.5)body=mix(body,mix(uSB,uSA,.55),exp(-dep*.45)*.8);
+ vec3 c=mix(body*(L+.1)*(.75+.5*c0)*(1.-T3)+low*T3,rf,F*mix(1.,smoothstep(.0,.12,dep),uSee));
  float gl=max(dot(r,uDir),0.);c+=uSun*(pow(gl,420.)*7.+pow(gl,40.)*.22)*mix(1.,.5,uNight)*(1.-uCloud*.9);
  float fine=texture2D(uW,w.xz/1.7-uT*vec2(.02,.013)).x-.5;float lace=a.x*.5+b.x*.55+fine*.6*fd+.5;
  float k=d+sin(uT*.55)*1.6+e.x*9.;
  float foam=smoothstep(31.,20.,k)*.8+smoothstep(3.,0.,abs(mod(k+uT*1.1,11.)-5.5))*smoothstep(48.,25.,k)*.62;
+ /* where the depth is known, foam lies along the true waterline and on the small breakers rolling in over the shallows */
+ if(uSee>.5){float s1=dep+sin(uT*.7+e.x*14.+w.x*.05)*.09;foam=smoothstep(.17,.0,s1)*.9+smoothstep(1.3,0.,abs(mod(k+uT*1.1,11.)-5.5))*smoothstep(1.7,.5,dep)*step(.02,dep)*.5*smoothstep(150.,60.,d);}
  foam+=smoothstep(.62,1.05,lift+uWind*.16)*uWind*(.35+.5*uWind)*far;
- for(int i=0;i<6;i++){vec2 q=(w.xz-uI[i].xy)/uI[i].zw;foam+=smoothstep(1.17,1.06,length(q)+a.x*.05+.02*sin(uT*.8))*.8;}
- foam=max(foam,wash*.82);foam=smoothstep(1.-foam,1.32-foam*.5,lace);
+ for(int i=0;i<6;i++){vec2 q=(w.xz-uI[i].xy)/uI[i].zw;if(uSee<.5)foam+=smoothstep(1.17,1.06,length(q)+a.x*.05+.02*sin(uT*.8))*.8;}
+ foam=max(foam,wash*mix(.82,.6,uSee));foam=smoothstep(1.-foam,1.32-foam*.5,lace);
  c=mix(c,(uHor*.55+uSun*.42+.05)*day*(1.+.12*uCloud),clamp(foam,0.,.93)*step(.01,foam));
  if(uSM>1.5){float q=fb3(w.xz*.045+uT*vec2(.02,.013)+a.xy*.5),q2=fb3(w.xz*.21-uT*vec2(.03,.05));float ck=abs(q-.44)*1.7+.45*abs(q2-.44);c=mix(vec3(5.,1.25,.12),vec3(.5,.05,.01),smoothstep(.0,.07,ck));c=mix(c,vec3(.02,.012,.012)+uHor*.05,smoothstep(.05,.15,ck));c+=vec3(1.4,.3,.03)*smoothstep(26.,10.,d)*(.4+.4*sin(uT*.7+w.x*.3))*(1.-smoothstep(.1,.3,ck));}
  else if(uSM>.5){float q=fbm(w.xz*.013+uT*vec2(.012,.004)),q2=fb3(w.xz*.05+uT*vec2(.02,.01));float t=smoothstep(.25,.7,q*.75+q2*.3);c=mix(uSB,uSA,t)*(.55+.75*L*1.4)+uSun*.1*t+uHor*.18;}
@@ -86,3 +99,5 @@ const seaV=near=>({uniforms:U,defines:near?{NEAR:1}:{},
  #include <colorspace_fragment>
  }`});
 const sea=new T.Mesh((()=>{/* small cells near the eye, huge ones far off */const g=new T.PlaneGeometry(2,2,150,150).rotateX(-PI/2),p=g.attributes.position,f=v=>Math.sign(v)*(abs(v)*40+Math.pow(abs(v),7)*4500);for(let i=0;i<p.count;i++)p.setXYZ(i,f(p.getX(i)),0,f(p.getZ(i)));return g})(),new T.ShaderMaterial(seaV(0))),seaP=new T.Mesh(new T.PlaneGeometry(24,24,240,240).rotateX(-PI/2),new T.ShaderMaterial(seaV(1)));seaP.frustumCulled=false;seaP.renderOrder=1;seaP.visible=false;scene.add(seaP);sea.frustumCulled=false;sea.renderOrder=1;scene.add(sea);
+/* the sea is drawn after everything solid. Just before it, the picture so far and its depths are copied, so the water can look through itself */
+sea.onBeforeRender=()=>post.under(0);seaP.onBeforeRender=()=>post.under(1);
