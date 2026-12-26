@@ -33,7 +33,7 @@ let fNo=0,tagT=0;const frame=(dt,rdt=dt,dry)=>{
  sun.target.position.set(world.position.x,y+.8,world.position.z);sun.position.copy(sun.target.position).addScaledVector(U.uDir.value,25);const sh=S.alt>2?3.4:3.4;
  rim.target.position.copy(look);rim.position.copy(look).sub(tmp.copy(off).setY(0)).add(tm2.set(0,3.2,0));fill.target.position.copy(look);fill.position.copy(eye).add(tmp.set(0,2.5,0));
  nrg=damp(nrg,S.air&&!S.hop?1:clamp(S.v/15,.2,.9),.8,rdt||dt||.016);mixMus();
- if(ac){windG.gain.value=on&&!paused?min(.22,S.v*S.v*.0007+.004):0;hiss.gain.value=on&&!paused?(S.wet?.2:.1)*(1+W[4]*.5)+.07*sin(S.t*.7):0;rainG.gain.value=on&&!paused?U.uRain.value*.16:0;windG.gain.value+=on&&!paused?W[3]*W[3]*.12*(1+.4*sin(S.t*.9)):0}
+ if(ac){windG.gain.value=on&&!paused?min(.22,S.v*S.v*.0007+.004):0;hiss.gain.value=on&&!paused?(S.wet?.2:.1)*(1+W[4]*.5)+.07*sin(S.t*.7):0;rainG.gain.value=on&&!paused?U.uRain.value*U.uRain.value*.3*(1+.35*squall):0;windG.gain.value+=on&&!paused?W[3]*W[3]*.12*(1+.4*sin(S.t*.9)):0}
  falling(dt);
  {const sw=S.wet||(!LV&&S.fl<-hy(x)+1.5),hi2=y-(sw?seaH(x,world.position.z):0);const full=det!='Low',ice=LV&&Race.icy(x);if((tagT-=rdt)<0){tagT=1.5;sortR()}ripple(dt);fNo++;if(!dry)clouds(dt);
   const nearSea=canRip&&!LV&&!!sw&&hi2<7;seaP.visible=nearSea;U.uPa.value=nearSea?1:0;const ro=full&&!S.wet&&abs(S.lat)<9&&up<14?(ice?1:U.uWet.value>.2?U.uWet.value:0)*(1-up/14):0;U.uRO.value=ro;U.uRY.value=hy(x)+gy;

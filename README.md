@@ -29,6 +29,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `posing.js` | How the bird sits, pedals and flaps |
 | `particles.js` | Spray, splashes, dust, feathers and fish |
 | `smoke.js` | Smoke and dust in 3D that catches the light |
+| `rain.js` | Rain simulated on the graphics chip, squalls and rain sheets |
 | `sunbeams.js` | Sunlight you can see in the air |
 | `solid.js` | What is solid, crashes, sheep, flock and tricks |
 | `levels.js` | The five courses and their obstacles |
@@ -143,6 +144,10 @@ From the depth of each pixel the shader finds its place in the world, and from l
 ## Clear water
 
 The sea is see-through. Just before it is drawn, the picture so far is copied together with its depths, and the water looks through itself: waves bend what lies below, and every metre the light crosses takes away red first, then green, so sand near the shore shines through and deep water turns blue. Ripples focus moving nets of sunlight on the sand. The coast has a sloping shelf with bars, hollows, weed and small fish.
+
+## Rain and storms
+
+Rain is simulated on the graphics chip. Up to 25,600 drops each have a place in a small picture that a shader moves every frame: gusts push them, and they check the ground, the sea and the bird. A drop that lands becomes a small crown of water where it struck. Sheets of rain sweep past further out, squalls swell and fade, torn leaves fly by, the headlamp lights the drops in front of it, and beads run down the lens.
 
 ## Scans
 
