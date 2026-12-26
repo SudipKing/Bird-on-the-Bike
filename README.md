@@ -20,6 +20,7 @@ A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sp
 | `lands.js` | Ground, sky and scenery of each level |
 | `foliage.js` | Trees, long grass and hanging ivy |
 | `village.js` | Lamps, flags, signs, harbours, island cottages and people |
+| `materials.js` | Plaster, tiles, wood and stone, the detailed house and the lighthouse masonry |
 | `scans.js` | Loads the photoscanned rocks, plants and ground |
 | `bicycle.js` | The town bike |
 | `bikes.js` | The other bikes |
@@ -164,6 +165,10 @@ The rock is shaped with signed distance fields: blocks are blended, hollowed and
 ## Villages and people
 
 Every sixth stretch of coast is a village with a name on its sign: bunting over the road, parasols, market stalls, washing on the line, and a harbour with a jetty you can ride on. Street lamps come on at dusk and light the road and the rider. Flags stream with the wind and droop when it falls. The islands have cottages, jetties, lamps and flags of their own. People stroll, sit, fish, sell fruit and cycle past; they stop and wave when you come near, step out of the way, and line the road at the finish of each level. All of them share one body, posed on the graphics chip.
+
+## Building materials
+
+Plaster, roof tiles, wood, stone blocks, paint and straw are textures worked out when the page loads, each with its own relief, roughness and shade. Every corner of a building knows what it is made of, and the picture is laid on from the side it faces, or wound round for towers, so nothing stretches. Houses near the road have every curved roof tile in place, with gutters, corner stones, window frames and slatted shutters. The lighthouse is painted masonry with a door, windows and a railed gallery, and the cliffs take their relief from the scanned rock.
 
 ## Scans
 
